@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #f8f9fb;
+  --bg-secondary: #ffffff;
+  --bg-navy: #081121;
+  --bg-navy-elevated: #0e1a30;
+  --text-primary: #101828;
+  --text-secondary: #667085;
+  --accent-primary: #236bfe;
+  --accent-secondary: #72c8ff;
+  --status-success: #16a36a;
+  --border-subtle: #e8ecf2;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-navy: var(--bg-navy);
+  --color-bg-navy-elevated: var(--bg-navy-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-status-success: var(--status-success);
+  --color-border-subtle: var(--border-subtle);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(35, 107, 254, 0.16);
+  color: #101828;
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(16, 24, 40, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 24, 40, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.navy-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(114, 200, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(114, 200, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-navy {
+  background: rgba(14, 26, 48, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
