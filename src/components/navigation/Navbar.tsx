@@ -58,6 +58,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E8ECF2] bg-white text-[#101828] hover:bg-[#F8F9FB] lg:hidden"
             >
               <Menu className="h-5 w-5" />

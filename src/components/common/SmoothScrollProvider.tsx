@@ -3,17 +3,19 @@
 import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const reducedMotion = useReducedMotion();
+  const isDesktopPointer = useMediaQuery("(min-width: 768px) and (pointer: fine)");
 
   useEffect(() => {
-    if (reducedMotion) return;
+    // Keep native touch scrolling on mobile/tablet and honor reduced-motion
+    if (reducedMotion || !isDesktopPointer) return;
 
     const lenis = new Lenis({
       duration: 1.0,
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
 
     let rafId = 0;
@@ -44,7 +46,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       lenis.destroy();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, isDesktopPointer]);
 
   return <>{children}</>;
 }

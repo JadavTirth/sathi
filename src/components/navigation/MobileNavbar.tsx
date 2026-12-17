@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X, Smartphone } from "lucide-react";
@@ -20,6 +21,21 @@ export function MobileNavbar({
 }: MobileNavbarProps) {
   const pathname = usePathname();
 
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -28,8 +44,12 @@ export function MobileNavbar({
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation menu"
+      onClick={onClose}
     >
-      <div className="ml-auto flex h-full w-full max-w-sm flex-col justify-between bg-white p-6 shadow-2xl">
+      <div
+        className="ml-auto flex h-full w-full max-w-sm flex-col justify-between bg-white p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="space-y-6 overflow-y-auto">
           <div className="flex items-center justify-between border-b border-[#E8ECF2] pb-4">
             <BrandLogo showWorkingTag />
@@ -57,7 +77,7 @@ export function MobileNavbar({
                   className={cn(
                     "block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "bg-[#236BFE]/10 text-[#236BFE]"
+                      ? "bg-[#236BFE]/10 text-[#1B5BE0]"
                       : "text-[#101828] hover:bg-[#F8F9FB]"
                   )}
                 >
@@ -81,7 +101,7 @@ export function MobileNavbar({
                   className={cn(
                     "block rounded-lg px-3 py-2 text-sm transition-colors",
                     active
-                      ? "bg-[#236BFE]/10 font-medium text-[#236BFE]"
+                      ? "bg-[#236BFE]/10 font-medium text-[#1B5BE0]"
                       : "text-[#667085] hover:bg-[#F8F9FB] hover:text-[#101828]"
                   )}
                 >
