@@ -95,7 +95,13 @@ export function RouteMatchingShowcase() {
         </div>
       </div>
 
-      <InteractiveRouteMap />
+      <InteractiveRouteMap
+        corridorOverrideLabel={
+          selectedRoad.id === "via-bagodara"
+            ? "Selected road above: Via Bagodara & Vallabhipur (isolates matches to Bagodara & Vallabhipur stops). Segment-resale simulator below uses the Via Dholera & Sihor reference trip."
+            : undefined
+        }
+      />
     </div>
   );
 }

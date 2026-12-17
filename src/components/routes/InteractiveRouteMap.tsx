@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Play, Pause, RotateCcw, MapPin, ShieldCheck } from "lucide-react";
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  MapPin,
+  ShieldCheck,
+  AlertTriangle,
+  StepForward,
+} from "lucide-react";
 import { demoRouteSegments, demoRouteStops } from "@/data/routes";
 import { RouteTimeline } from "./RouteTimeline";
 import { RouteSegment } from "./RouteSegment";
@@ -10,10 +18,17 @@ import { PassengerJourneyCard } from "./PassengerJourneyCard";
 import { SeatAvailabilityIndicator } from "./SeatAvailabilityIndicator";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-export function InteractiveRouteMap() {
+type ScenarioMode = "normal" | "overlap-conflict" | "segment-full";
+
+export function InteractiveRouteMap({
+  corridorOverrideLabel,
+}: {
+  corridorOverrideLabel?: string;
+}) {
   const reducedMotion = useReducedMotion();
   const [activeStopIndex, setActiveStopIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [scenario, setScenario] = useState<ScenarioMode>("normal");
 
   useEffect(() => {
     if (!isPlaying || reducedMotion) return;
@@ -35,33 +50,38 @@ export function InteractiveRouteMap() {
   const activeSegment =
     demoRouteSegments[Math.min(activeStopIndex, demoRouteSegments.length - 1)];
 
-  // Seat 1 handoff logic across stops
+  const isLegOneOrTwo = activeStopIndex < 2;
+  const isAtSihor = activeStopIndex === 2;
+
+  // Seat occupancy model including edge cases (overlapping rejection & sold-out segment)
   const seatDetails =
-    activeStopIndex < 2
+    scenario === "segment-full" && isLegOneOrTwo
       ? [
-          {
-            seatNumber: 1,
-            occupant: "Passenger A (→ Sihor)",
-            segmentLabel: "Ahmedabad → Sihor",
-          },
+          { seatNumber: 1, occupant: "Passenger A (→ Sihor)" },
+          { seatNumber: 2, occupant: "Passenger C (→ Bhavnagar)" },
+          { seatNumber: 3, occupant: "Passenger D (→ Sihor)" },
         ]
-      : activeStopIndex === 2
+      : scenario === "segment-full" && !isLegOneOrTwo
         ? [
-            {
-              seatNumber: 1,
-              occupant: "A exits · B boards",
-              segmentLabel: "Sihor → Bhavnagar",
-            },
+            { seatNumber: 1, occupant: "Passenger B (→ Bhavnagar)" },
+            { seatNumber: 2, occupant: "Passenger C (→ Bhavnagar)" },
           ]
-        : [
-            {
-              seatNumber: 1,
-              occupant: "Passenger B (→ Bhavnagar)",
-              segmentLabel: "Sihor → Bhavnagar",
-            },
-          ];
+        : isLegOneOrTwo
+          ? [{ seatNumber: 1, occupant: "Passenger A (→ Sihor)" }]
+          : isAtSihor
+            ? [{ seatNumber: 1, occupant: "A exits · B boards" }]
+            : [{ seatNumber: 1, occupant: "Passenger B (→ Bhavnagar)" }];
+
+  const occupiedSeatsCount =
+    scenario === "segment-full" ? (isLegOneOrTwo ? 3 : 2) : 1;
 
   const handlePlayToggle = () => {
+    if (reducedMotion) {
+      setActiveStopIndex((prev) =>
+        prev >= demoRouteStops.length - 1 ? 0 : prev + 1
+      );
+      return;
+    }
     if (activeStopIndex === demoRouteStops.length - 1 && !isPlaying) {
       setActiveStopIndex(0);
     }
@@ -79,8 +99,9 @@ export function InteractiveRouteMap() {
             Ahmedabad → Dholera → Sihor → Bhavnagar
           </h3>
           <p className="mt-1 text-sm text-white/70">
-            Explore each stop to see how one seat is sold segment by segment
-            without the host leaving the road.
+            {corridorOverrideLabel
+              ? corridorOverrideLabel
+              : "Explore each stop to see how one seat is sold segment by segment without the host leaving the road."}
           </p>
         </div>
 
@@ -90,7 +111,16 @@ export function InteractiveRouteMap() {
             onClick={handlePlayToggle}
             className="inline-flex items-center gap-2 rounded-lg bg-[#236BFE] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1B5BE0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#72C8FF]"
           >
-            {isPlaying ? (
+            {reducedMotion ? (
+              <>
+                <StepForward className="h-3.5 w-3.5" />
+                <span>
+                  {activeStopIndex === demoRouteStops.length - 1
+                    ? "Restart Stops"
+                    : "Next Stop"}
+                </span>
+              </>
+            ) : isPlaying ? (
               <>
                 <Pause className="h-3.5 w-3.5" />
                 <span>Pause</span>
@@ -120,6 +150,73 @@ export function InteractiveRouteMap() {
         </div>
       </div>
 
+      {/* Edge-case verification bar */}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+          Scenario:
+        </span>
+        {[
+          { id: "normal" as const, label: "Segment Reuse (Seat 1)" },
+          {
+            id: "overlap-conflict" as const,
+            label: "Edge Case: Overlapping Booking",
+          },
+          {
+            id: "segment-full" as const,
+            label: "Edge Case: Full Segment (0 Open)",
+          },
+        ].map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => setScenario(item.id)}
+            className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+              scenario === item.id
+                ? "border-[#72C8FF] bg-[#236BFE]/25 text-white"
+                : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25"
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {scenario === "overlap-conflict" && (
+        <div
+          role="status"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-400/35 bg-amber-500/10 p-3.5 text-xs text-amber-100"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div>
+            <strong className="font-semibold">
+              Overlapping Seat Request Rejected (Seat 1):
+            </strong>{" "}
+            Passenger A holds Seat 1 for Ahmedabad → Sihor (including Dholera →
+            Sihor). A request for Dholera → Bhavnagar on Seat 1 overlaps on
+            Dholera → Sihor, so the database transaction rejects Seat 1 and
+            routes the request to Seat 2 or 3 instead.
+          </div>
+        </div>
+      )}
+
+      {scenario === "segment-full" && (
+        <div
+          role="status"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-400/35 bg-amber-500/10 p-3.5 text-xs text-amber-100"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div>
+            <strong className="font-semibold">
+              Segment Capacity Guard:
+            </strong>{" "}
+            All 3 seats are occupied from Ahmedabad through Sihor (0 open), so
+            Ahmedabad → Dholera and Dholera → Sihor cannot accept bookings. Once
+            Passengers A &amp; D alight at Sihor, Seat 3 opens for Sihor →
+            Bhavnagar.
+          </div>
+        </div>
+      )}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* Left: Visual SVG corridor & segment matrix */}
         <div className="space-y-5 lg:col-span-7">
@@ -130,7 +227,6 @@ export function InteractiveRouteMap() {
               role="img"
               aria-label="Animated segment route map from Ahmedabad through Dholera and Sihor to Bhavnagar"
             >
-              {/* Subtle coordinate grid */}
               <defs>
                 <pattern
                   id="routeGrid"
@@ -175,50 +271,52 @@ export function InteractiveRouteMap() {
                 strokeLinecap="round"
               />
 
-              {/* Stop nodes */}
-              {demoRouteStops.map((stop, idx) => {
-                const cx = stop.coordinates.x * 6.4;
-                const cy = stop.coordinates.y * 2.8;
-                const isSelected = idx === activeStopIndex;
-                return (
-                  <g
-                    key={stop.id}
-                    className="cursor-pointer"
-                    onClick={() => {
-                      setIsPlaying(false);
-                      setActiveStopIndex(idx);
-                    }}
-                  >
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={isSelected ? 10 : 7}
-                      fill={isSelected ? "#72C8FF" : "#081121"}
-                      stroke={isSelected ? "#FFFFFF" : "#72C8FF"}
-                      strokeWidth="2.5"
-                    />
-                    <text
-                      x={cx}
-                      y={cy - 18}
-                      textAnchor="middle"
-                      fill="#FFFFFF"
-                      fontSize="13"
-                      fontWeight={isSelected ? "700" : "500"}
+              {/* Stop nodes (keyboard focus handled via RouteTimeline) */}
+              <g aria-hidden="true">
+                {demoRouteStops.map((stop, idx) => {
+                  const cx = stop.coordinates.x * 6.4;
+                  const cy = stop.coordinates.y * 2.8;
+                  const isSelected = idx === activeStopIndex;
+                  return (
+                    <g
+                      key={stop.id}
+                      className="cursor-pointer"
+                      onClick={() => {
+                        setIsPlaying(false);
+                        setActiveStopIndex(idx);
+                      }}
                     >
-                      {stop.name}
-                    </text>
-                    <text
-                      x={cx}
-                      y={cy + 26}
-                      textAnchor="middle"
-                      fill="#94A3B8"
-                      fontSize="10"
-                    >
-                      {stop.etaDisplay}
-                    </text>
-                  </g>
-                );
-              })}
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={isSelected ? 10 : 7}
+                        fill={isSelected ? "#72C8FF" : "#081121"}
+                        stroke={isSelected ? "#FFFFFF" : "#72C8FF"}
+                        strokeWidth="2.5"
+                      />
+                      <text
+                        x={cx}
+                        y={cy - 18}
+                        textAnchor="middle"
+                        fill="#FFFFFF"
+                        fontSize="13"
+                        fontWeight={isSelected ? "700" : "500"}
+                      >
+                        {stop.name}
+                      </text>
+                      <text
+                        x={cx}
+                        y={cy + 26}
+                        textAnchor="middle"
+                        fill="#94A3B8"
+                        fontSize="10"
+                      >
+                        {stop.etaDisplay}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
 
               {/* Animated vehicle dot */}
               <MovingVehicle
@@ -234,7 +332,7 @@ export function InteractiveRouteMap() {
                   SEAT 1 SEGMENT RESALE TIMELINE
                 </span>
                 <span className="text-white/65">
-                  Same seat earns twice on one trip
+                  Non-overlapping segments reuse Seat 1
                 </span>
               </div>
               <div className="mt-3 grid grid-cols-12 gap-1.5 text-center text-[11px] font-medium">
@@ -292,17 +390,28 @@ export function InteractiveRouteMap() {
           </div>
 
           <div className="grid gap-2.5 sm:grid-cols-3">
-            {demoRouteSegments.map((segment, idx) => (
-              <RouteSegment
-                key={segment.id}
-                segment={segment}
-                highlighted={activeSegment.id === segment.id}
-                onSelect={() => {
-                  setIsPlaying(false);
-                  setActiveStopIndex(idx);
-                }}
-              />
-            ))}
+            {demoRouteSegments.map((segment, idx) => {
+              const adjustedSegment =
+                scenario === "segment-full"
+                  ? {
+                      ...segment,
+                      occupiedSeats: idx < 2 ? 3 : 2,
+                      availableSeats: idx < 2 ? 0 : 1,
+                    }
+                  : segment;
+
+              return (
+                <RouteSegment
+                  key={segment.id}
+                  segment={adjustedSegment}
+                  highlighted={activeSegment.id === segment.id}
+                  onSelect={() => {
+                    setIsPlaying(false);
+                    setActiveStopIndex(idx);
+                  }}
+                />
+              );
+            })}
           </div>
         </div>
 
@@ -345,7 +454,7 @@ export function InteractiveRouteMap() {
             <div className="border-t border-white/10 pt-3">
               <SeatAvailabilityIndicator
                 totalSeats={3}
-                occupiedSeats={1}
+                occupiedSeats={occupiedSeatsCount}
                 seatDetails={seatDetails}
                 tone="dark"
               />

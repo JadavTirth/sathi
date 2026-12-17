@@ -125,7 +125,7 @@ export function CostSharingCalculator() {
                 value={perKmRate}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  if (!Number.isNaN(val) && val >= 0 && val <= 25) {
+                  if (!Number.isNaN(val) && val >= 1 && val <= 25) {
                     setPerKmRate(val);
                   }
                 }}

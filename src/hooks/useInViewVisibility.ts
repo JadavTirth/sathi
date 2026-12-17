@@ -6,7 +6,8 @@ export function useInViewVisibility<T extends HTMLElement>(
   rootMargin = "120px"
 ) {
   const ref = useRef<T | null>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  const [inViewport, setInViewport] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
 
   useEffect(() => {
     const node = ref.current;
@@ -16,14 +17,24 @@ export function useInViewVisibility<T extends HTMLElement>(
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        setInViewport(entry.isIntersecting);
       },
       { rootMargin }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+
+    const handleVisibility = () => {
+      setPageVisible(document.visibilityState === "visible");
+    };
+    handleVisibility();
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
   }, [rootMargin]);
 
-  return { ref, isVisible };
+  return { ref, isVisible: inViewport && pageVisible };
 }

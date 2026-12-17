@@ -97,9 +97,6 @@ function RoadEnvironment({
       <directionalLight
         position={[5, 8, 6]}
         intensity={1.9}
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
         color="#f8fbff"
       />
       <directionalLight position={[-5, 4, -4]} intensity={0.85} color="#72C8FF" />
@@ -110,7 +107,6 @@ function RoadEnvironment({
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0, 0]}
-        receiveShadow
       >
         <planeGeometry args={[28, 12]} />
         <meshStandardMaterial color="#0b1629" roughness={0.85} metalness={0.15} />
@@ -120,7 +116,6 @@ function RoadEnvironment({
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0.008, 0.3]}
-        receiveShadow
       >
         <planeGeometry args={[26, 3.6]} />
         <meshStandardMaterial color="#11203a" roughness={0.78} metalness={0.12} />
@@ -258,11 +253,10 @@ export function Hero3DScene() {
     >
       <WebGLBoundary fallback={<HeroWebGLFallback />}>
         <Canvas
-          shadows
-          dpr={[1, isMobile ? 1.25 : 1.75]}
+          dpr={[1, isMobile ? 1.15 : 1.5]}
           camera={{ position: [0, 2.5, 7.1], fov: 40 }}
           frameloop={isVisible && !reducedMotion ? "always" : "demand"}
-          gl={{ antialias: true, powerPreference: "high-performance" }}
+          gl={{ antialias: true, powerPreference: "default" }}
         >
           <RoadEnvironment
             pointerX={pointer.x}

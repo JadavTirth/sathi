@@ -11,21 +11,37 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     let rafId = 0;
+    let active = document.visibilityState === "visible";
+
     function raf(time: number) {
+      if (!active) return;
       lenis.raf(time);
       rafId = window.requestAnimationFrame(raf);
     }
 
-    rafId = window.requestAnimationFrame(raf);
+    const onVisibilityChange = () => {
+      active = document.visibilityState === "visible";
+      window.cancelAnimationFrame(rafId);
+      if (active) {
+        rafId = window.requestAnimationFrame(raf);
+      }
+    };
+
+    if (active) {
+      rafId = window.requestAnimationFrame(raf);
+    }
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
+      active = false;
       window.cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       lenis.destroy();
     };
   }, [reducedMotion]);

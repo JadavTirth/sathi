@@ -1,16 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Info, Loader2, Send } from "lucide-react";
 import { FormInput, FormTextarea } from "./FormInput";
 import { submitContactEnquiry } from "@/services/platformService";
+import { siteConfig } from "@/config/site";
 
 const contactSchema = z.object({
-  name: z.string().min(2, "Please enter your full name (at least 2 characters)."),
-  email: z.string().email("Please enter a valid email address."),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Please enter your full name (at least 2 characters)."),
+  email: z.string().trim().email("Please enter a valid email address."),
   enquiryType: z.enum([
     "general",
     "support",
@@ -18,10 +22,12 @@ const contactSchema = z.object({
     "business",
     "airport-mobility",
   ]),
-  organization: z.string().optional(),
+  organization: z.string().trim().optional(),
   message: z
     .string()
+    .trim()
     .min(15, "Please share at least 15 characters describing your enquiry."),
+  companyWebsite: z.string().max(0).optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -32,6 +38,13 @@ export function ContactForm() {
     message: string;
   } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [cooldownActive, setCooldownActive] = useState(false);
+
+  useEffect(() => {
+    if (!cooldownActive) return;
+    const timer = window.setTimeout(() => setCooldownActive(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [cooldownActive]);
 
   const {
     register,
@@ -42,20 +55,39 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
     defaultValues: {
       enquiryType: "general",
+      companyWebsite: "",
     },
   });
 
   const onSubmit = async (data: ContactFormValues) => {
     setSubmitError(null);
     setServerFeedback(null);
+
+    // Honeypot check for automated spam bots
+    if (data.companyWebsite && data.companyWebsite.length > 0) {
+      return;
+    }
+
+    if (cooldownActive) {
+      setSubmitError("Please wait a few seconds before submitting again.");
+      return;
+    }
+
     try {
-      const result = await submitContactEnquiry(data);
+      const result = await submitContactEnquiry({
+        name: data.name,
+        email: data.email,
+        enquiryType: data.enquiryType,
+        organization: data.organization,
+        message: data.message,
+      });
       if (result.ok) {
+        setCooldownActive(true);
         setServerFeedback({
           referenceId: result.referenceId,
           message: result.message,
         });
-        reset();
+        reset({ enquiryType: data.enquiryType, companyWebsite: "" });
       }
     } catch {
       setSubmitError(
@@ -70,6 +102,34 @@ export function ContactForm() {
       noValidate
       className="space-y-5 rounded-2xl border border-[#E8ECF2] bg-white p-6 shadow-sm sm:p-8"
     >
+      {!siteConfig.supabase.isConfigured && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-[#E8ECF2] bg-[#F8F9FB] p-3.5 text-xs text-[#667085]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#236BFE]" />
+          <span>
+            <strong className="font-medium text-[#101828]">
+              Preview Submission Mode:
+            </strong>{" "}
+            Validation runs client-side until Supabase or an email API route is
+            configured via environment variables.
+          </span>
+        </div>
+      )}
+
+      {/* Hidden honeypot field for spam filtering */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0"
+      >
+        <label htmlFor="contact-company-website">Website</label>
+        <input
+          id="contact-company-website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("companyWebsite")}
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <FormInput
           id="contact-name"

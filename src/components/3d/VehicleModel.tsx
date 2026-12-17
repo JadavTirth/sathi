@@ -131,23 +131,20 @@ export function VehicleModel({
   return (
     <group ref={groupRef} position={position} scale={scale} rotation={[0, -0.42, 0]}>
       {/* Sculpted lower body */}
-      <mesh geometry={lowerBodyGeometry} castShadow receiveShadow>
-        <meshPhysicalMaterial
-          color="#e2eaf6"
-          metalness={0.45}
-          roughness={0.28}
-          clearcoat={0.85}
-          clearcoatRoughness={0.14}
+      <mesh geometry={lowerBodyGeometry}>
+        <meshStandardMaterial
+          color="#dce6f5"
+          metalness={0.52}
+          roughness={0.26}
         />
       </mesh>
 
       {/* Dark panoramic glass cabin */}
-      <mesh geometry={cabinGlassGeometry} castShadow>
-        <meshPhysicalMaterial
+      <mesh geometry={cabinGlassGeometry}>
+        <meshStandardMaterial
           color="#0a1628"
-          metalness={0.25}
-          roughness={0.08}
-          clearcoat={1}
+          metalness={0.35}
+          roughness={0.14}
           emissive="#0f2342"
           emissiveIntensity={0.35}
         />
@@ -155,16 +152,15 @@ export function VehicleModel({
 
       {/* Metallic roof trim */}
       <mesh geometry={roofCapGeometry}>
-        <meshPhysicalMaterial
+        <meshStandardMaterial
           color="#e2eaf6"
           metalness={0.5}
-          roughness={0.22}
-          clearcoat={0.9}
+          roughness={0.24}
         />
       </mesh>
 
       {/* Chassis undertray */}
-      <mesh position={[0, 0.22, 0]} castShadow receiveShadow>
+      <mesh position={[0, 0.22, 0]}>
         <boxGeometry args={[4.1, 0.12, 1.66]} />
         <meshStandardMaterial color="#0b1220" roughness={0.7} metalness={0.3} />
       </mesh>
@@ -215,8 +211,8 @@ export function VehicleModel({
             wheelRefs.current[idx] = el;
           }}
         >
-          <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-            <cylinderGeometry args={[0.35, 0.35, 0.24, 28]} />
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.35, 0.35, 0.24, 24]} />
             <meshStandardMaterial
               color="#111827"
               roughness={0.65}
