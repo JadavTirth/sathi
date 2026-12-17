@@ -3,45 +3,9 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { heroRouteMarkers } from "@/data/routes";
 
-export interface MarkerStop {
-  id: string;
-  label: string;
-  sublabel: string;
-  position: [number, number, number];
-  accent: string;
-}
-
-export const heroRouteMarkers: MarkerStop[] = [
-  {
-    id: "ahmedabad",
-    label: "Ahmedabad",
-    sublabel: "Start · 3 open seats",
-    position: [-2.65, 1.38, -1.35],
-    accent: "#236BFE",
-  },
-  {
-    id: "dholera",
-    label: "Dholera",
-    sublabel: "Stop 2 · Intermediate pickup",
-    position: [-0.9, 1.72, -1.25],
-    accent: "#72C8FF",
-  },
-  {
-    id: "sihor",
-    label: "Sihor",
-    sublabel: "Stop 3 · Seat handoff",
-    position: [0.92, 1.72, -1.25],
-    accent: "#16A36A",
-  },
-  {
-    id: "bhavnagar",
-    label: "Bhavnagar",
-    sublabel: "Destination · Segment complete",
-    position: [2.65, 1.38, -1.35],
-    accent: "#72C8FF",
-  },
-];
+export { heroRouteMarkers };
 
 interface FloatingRouteMarkersProps {
   activeMarkerId: string | null;

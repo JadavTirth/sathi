@@ -138,6 +138,45 @@ export const demoRouteSegments: RouteSegmentData[] = [
   },
 ];
 
+export interface HeroMarkerStop {
+  id: string;
+  label: string;
+  sublabel: string;
+  position: [number, number, number];
+  accent: string;
+}
+
+export const heroRouteMarkers: HeroMarkerStop[] = [
+  {
+    id: "ahmedabad",
+    label: "Ahmedabad",
+    sublabel: "Start · 3 open seats",
+    position: [-2.65, 1.38, -1.35],
+    accent: "#236BFE",
+  },
+  {
+    id: "dholera",
+    label: "Dholera",
+    sublabel: "Stop 2 · Intermediate pickup",
+    position: [-0.9, 1.72, -1.25],
+    accent: "#72C8FF",
+  },
+  {
+    id: "sihor",
+    label: "Sihor",
+    sublabel: "Stop 3 · Seat handoff",
+    position: [0.92, 1.72, -1.25],
+    accent: "#16A36A",
+  },
+  {
+    id: "bhavnagar",
+    label: "Bhavnagar",
+    sublabel: "Destination · Segment complete",
+    position: [2.65, 1.38, -1.35],
+    accent: "#72C8FF",
+  },
+];
+
 export const demoAlternativeRoads: AlternativeRoadOption[] = [
   {
     id: "via-dholera",

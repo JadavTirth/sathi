@@ -1,28 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ChevronDown, MapPin } from "lucide-react";
 import { HeroCTA } from "./HeroCTA";
+import { HeroStageShell } from "./HeroStageShell";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ParallaxContainer } from "@/components/interactions/ParallaxContainer";
-
-const Hero3DScene = dynamic(
-  () => import("@/components/3d/Hero3DScene").then((mod) => mod.Hero3DScene),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex h-[380px] w-full items-center justify-center rounded-2xl border border-white/10 bg-[#081121] sm:h-[440px] lg:h-[500px]">
-        <div className="space-y-2 text-center">
-          <div className="mx-auto h-6 w-6 animate-spin rounded-full border-2 border-[#236BFE] border-t-transparent" />
-          <p className="font-mono text-xs text-[#72C8FF]">
-            Loading 3D route stage...
-          </p>
-        </div>
-      </div>
-    ),
-  }
-);
 
 export function HeroSection() {
   return (
@@ -61,7 +44,7 @@ export function HeroSection() {
 
           <div className="lg:col-span-7">
             <ParallaxContainer speed={0.03}>
-              <Hero3DScene />
+              <HeroStageShell />
             </ParallaxContainer>
           </div>
         </div>
