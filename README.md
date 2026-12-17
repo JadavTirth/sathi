@@ -25,5 +25,5 @@ Copy `.env.example` to `.env.local` to configure:
 
 - Global brand name & site URL (`NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_SITE_URL`)
 - Contact & partnership emails (`NEXT_PUBLIC_CONTACT_EMAIL`, etc.)
-- Optional Supabase persistence (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+- Optional Supabase persistence (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) — SQL tables & RLS policies are provided in `supabase/schema.sql`
 - App store release URLs & social channels
