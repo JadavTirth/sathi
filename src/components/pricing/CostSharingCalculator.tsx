@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Calculator, Info } from "lucide-react";
 import { AnimatedCounter } from "@/components/interactions/AnimatedCounter";
+import { calculateCostSharing } from "@/lib/costSharing";
 
 export function CostSharingCalculator() {
   const [routeDistanceKm, setRouteDistanceKm] = useState(100);
@@ -10,15 +11,17 @@ export function CostSharingCalculator() {
   const [perKmRate, setPerKmRate] = useState(5);
   const [illustrativeFeePct, setIllustrativeFeePct] = useState(10);
 
-  const clampedPassengerKm = Math.min(passengerDistanceKm, routeDistanceKm);
-  const passengerContribution = Math.round(clampedPassengerKm * perKmRate);
-  const illustrativePlatformFee = Math.round(
-    (passengerContribution * illustrativeFeePct) / 100
-  );
-  const illustrativeHostShare = Math.max(
-    0,
-    passengerContribution - illustrativePlatformFee
-  );
+  const {
+    clampedPassengerKm,
+    passengerContribution,
+    illustrativePlatformFee,
+    illustrativeHostShare,
+  } = calculateCostSharing({
+    routeDistanceKm,
+    passengerDistanceKm,
+    perKmRate,
+    platformFeePct: illustrativeFeePct,
+  });
 
   return (
     <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6 shadow-sm sm:p-8">

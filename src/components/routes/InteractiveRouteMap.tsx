@@ -17,8 +17,44 @@ import { MovingVehicle } from "./MovingVehicle";
 import { PassengerJourneyCard } from "./PassengerJourneyCard";
 import { SeatAvailabilityIndicator } from "./SeatAvailabilityIndicator";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import {
+  checkSegmentSeatAvailability,
+  getSegmentAvailableSeats,
+  type SegmentBooking,
+} from "@/lib/routeMatching";
 
 type ScenarioMode = "normal" | "overlap-conflict" | "segment-full";
+
+const baseDemoBookings: SegmentBooking[] = [
+  {
+    seatNumber: 1,
+    passengerLabel: "Passenger A",
+    startStopIndex: 0,
+    endStopIndex: 2,
+  },
+  {
+    seatNumber: 1,
+    passengerLabel: "Passenger B",
+    startStopIndex: 2,
+    endStopIndex: 3,
+  },
+];
+
+const fullDemoBookings: SegmentBooking[] = [
+  ...baseDemoBookings,
+  {
+    seatNumber: 2,
+    passengerLabel: "Passenger C",
+    startStopIndex: 0,
+    endStopIndex: 3,
+  },
+  {
+    seatNumber: 3,
+    passengerLabel: "Passenger D",
+    startStopIndex: 0,
+    endStopIndex: 2,
+  },
+];
 
 export function InteractiveRouteMap({
   corridorOverrideLabel,
@@ -53,6 +89,21 @@ export function InteractiveRouteMap({
   const isLegOneOrTwo = activeStopIndex < 2;
   const isAtSihor = activeStopIndex === 2;
 
+  const activeBookings =
+    scenario === "segment-full" ? fullDemoBookings : baseDemoBookings;
+  const overlapAttempt = checkSegmentSeatAvailability(
+    [{ seatNumber: 1, passengerLabel: "Passenger A", startStopIndex: 0, endStopIndex: 2 }],
+    1,
+    1,
+    3
+  );
+  const currentLegIndex = Math.min(activeStopIndex, demoRouteSegments.length - 1);
+  const availableOnCurrentLeg = getSegmentAvailableSeats(
+    activeBookings,
+    3,
+    currentLegIndex
+  );
+
   // Seat occupancy model including edge cases (overlapping rejection & sold-out segment)
   const seatDetails =
     scenario === "segment-full" && isLegOneOrTwo
@@ -72,8 +123,7 @@ export function InteractiveRouteMap({
             ? [{ seatNumber: 1, occupant: "A exits · B boards" }]
             : [{ seatNumber: 1, occupant: "Passenger B (→ Bhavnagar)" }];
 
-  const occupiedSeatsCount =
-    scenario === "segment-full" ? (isLegOneOrTwo ? 3 : 2) : 1;
+  const occupiedSeatsCount = 3 - availableOnCurrentLeg;
 
   const handlePlayToggle = () => {
     if (reducedMotion) {
@@ -191,10 +241,9 @@ export function InteractiveRouteMap({
             <strong className="font-semibold">
               Overlapping Seat Request Rejected (Seat 1):
             </strong>{" "}
-            Passenger A holds Seat 1 for Ahmedabad → Sihor (including Dholera →
-            Sihor). A request for Dholera → Bhavnagar on Seat 1 overlaps on
-            Dholera → Sihor, so the database transaction rejects Seat 1 and
-            routes the request to Seat 2 or 3 instead.
+            {overlapAttempt.reason} Passenger A holds Seat 1 for Ahmedabad →
+            Sihor (including Dholera → Sihor), so a request for Dholera →
+            Bhavnagar on Seat 1 is rejected and routed to Seat 2 or 3.
           </div>
         </div>
       )}
