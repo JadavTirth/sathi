@@ -47,7 +47,7 @@ export function DriverFeatureSection() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl space-y-2">
-          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#236BFE]">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
             For Drivers &amp; Vehicle Hosts
           </span>
           <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
@@ -61,7 +61,7 @@ export function DriverFeatureSection() {
 
         <Link
           href="/drivers"
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#236BFE] hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#1B5BE0] hover:underline"
         >
           <span>Explore driver workflow</span>
           <ArrowRight className="h-4 w-4" />

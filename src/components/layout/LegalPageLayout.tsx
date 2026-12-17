@@ -35,7 +35,7 @@ export function LegalPageLayout({
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           <div className="space-y-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#236BFE]">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#1B5BE0]">
               {brandConfig.legal.lastReviewedLabel}
             </span>
             <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#101828] sm:text-4xl">

@@ -22,7 +22,7 @@ export function VehicleModel({
   const groupRef = useRef<THREE.Group>(null);
   const wheelRefs = useRef<Array<THREE.Group | null>>([]);
 
-  // Lower sculpted body beltline
+  // Lower sculpted body beltline (optimized segment count for fast mount)
   const lowerBodyGeometry = useMemo(() => {
     const shape = new THREE.Shape();
     shape.moveTo(-2.15, 0.24);
@@ -38,15 +38,15 @@ export function VehicleModel({
       bevelEnabled: true,
       bevelThickness: 0.14,
       bevelSize: 0.08,
-      bevelSegments: 5,
-      curveSegments: 16,
+      bevelSegments: 2,
+      curveSegments: 8,
     });
     geo.translate(0, 0, -0.78);
     geo.computeVertexNormals();
     return geo;
   }, []);
 
-  // Sleek dark panoramic glass greenhouse (wider than upper roof spine so side windows read clearly)
+  // Sleek dark panoramic glass greenhouse
   const cabinGlassGeometry = useMemo(() => {
     const shape = new THREE.Shape();
     shape.moveTo(-1.26, 0.78);
@@ -60,8 +60,8 @@ export function VehicleModel({
       bevelEnabled: true,
       bevelThickness: 0.06,
       bevelSize: 0.04,
-      bevelSegments: 3,
-      curveSegments: 14,
+      bevelSegments: 2,
+      curveSegments: 8,
     });
     geo.translate(0, 0, -0.75);
     geo.computeVertexNormals();
@@ -84,8 +84,8 @@ export function VehicleModel({
       bevelEnabled: true,
       bevelThickness: 0.04,
       bevelSize: 0.03,
-      bevelSegments: 2,
-      curveSegments: 10,
+      bevelSegments: 1,
+      curveSegments: 6,
     });
     geo.translate(0, 0, -0.63);
     geo.computeVertexNormals();
@@ -96,28 +96,28 @@ export function VehicleModel({
     if (!groupRef.current) return;
     const targetYaw = reducedMotion ? -0.42 : -0.42 + pointerX * 0.24;
     const targetPitch = reducedMotion ? 0 : pointerY * 0.05;
-    const hoverFloat = reducedMotion
-      ? 0
-      : Math.sin(state.clock.elapsedTime * 1.4) * 0.02;
+
+    const dy = Math.abs(groupRef.current.rotation.y - targetYaw);
+    const dx = Math.abs(groupRef.current.rotation.x - targetPitch);
 
     groupRef.current.rotation.y = THREE.MathUtils.lerp(
       groupRef.current.rotation.y,
       targetYaw,
-      Math.min(1, delta * 3.2)
+      Math.min(1, delta * 5)
     );
     groupRef.current.rotation.x = THREE.MathUtils.lerp(
       groupRef.current.rotation.x,
       targetPitch,
-      Math.min(1, delta * 3.2)
+      Math.min(1, delta * 5)
     );
-    groupRef.current.position.y = position[1] + hoverFloat;
 
-    if (!reducedMotion) {
+    if (!reducedMotion && (dy > 0.002 || dx > 0.002)) {
       for (const wheel of wheelRefs.current) {
         if (wheel) {
-          wheel.rotation.z -= delta * 2.6;
+          wheel.rotation.z -= delta * 2.2;
         }
       }
+      state.invalidate();
     }
   });
 
@@ -193,7 +193,7 @@ export function VehicleModel({
         { pos: [-0.46, 0.96, 0.32] as [number, number, number], active: false },
       ].map((seat, idx) => (
         <mesh key={idx} position={seat.pos}>
-          <sphereGeometry args={[0.07, 14, 14]} />
+          <sphereGeometry args={[0.07, 10, 10]} />
           <meshStandardMaterial
             color={seat.active ? "#16A36A" : "#72C8FF"}
             emissive={seat.active ? "#16A36A" : "#236BFE"}
@@ -212,7 +212,7 @@ export function VehicleModel({
           }}
         >
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.35, 0.35, 0.24, 24]} />
+            <cylinderGeometry args={[0.35, 0.35, 0.24, 20]} />
             <meshStandardMaterial
               color="#111827"
               roughness={0.65}
@@ -220,7 +220,7 @@ export function VehicleModel({
             />
           </mesh>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.22, 0.22, 0.25, 20]} />
+            <cylinderGeometry args={[0.22, 0.22, 0.25, 16]} />
             <meshStandardMaterial
               color="#cbd5e1"
               metalness={0.85}

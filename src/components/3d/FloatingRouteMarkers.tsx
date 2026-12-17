@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -79,9 +79,22 @@ export function FloatingRouteMarkers({
     [particleCount]
   );
 
-  useFrame((state) => {
+  useEffect(() => {
     if (!instancedRef.current) return;
-    const elapsed = reducedMotion ? 0.25 : state.clock.elapsedTime * 0.12;
+    for (let i = 0; i < particleCount; i++) {
+      const t = particleOffsets[i];
+      const point = curve.getPointAt(t);
+      dummy.position.copy(point);
+      dummy.scale.setScalar(activeMarkerId ? 1.15 : 0.9);
+      dummy.updateMatrix();
+      instancedRef.current.setMatrixAt(i, dummy.matrix);
+    }
+    instancedRef.current.instanceMatrix.needsUpdate = true;
+  }, [activeMarkerId, curve, dummy, particleCount, particleOffsets]);
+
+  useFrame((state) => {
+    if (!instancedRef.current || reducedMotion) return;
+    const elapsed = state.clock.elapsedTime * 0.12;
 
     for (let i = 0; i < particleCount; i++) {
       const t = (particleOffsets[i] + elapsed) % 1;

@@ -51,7 +51,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ label: "Contact & Partnerships" }]} />
 
       <div className="max-w-3xl space-y-4">
-        <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#236BFE]">
+        <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
           Get in Touch
         </span>
         <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#101828] sm:text-5xl">
@@ -91,7 +91,7 @@ export default function ContactPage() {
                         {channel.email}
                       </a>
                     ) : (
-                      <p className="pt-1 font-mono text-[11px] text-[#98A2B3]">
+                      <p className="pt-1 font-mono text-[11px] text-[#667085]">
                         Configured via environment variable at launch (use form)
                       </p>
                     )}

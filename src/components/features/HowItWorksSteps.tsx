@@ -35,7 +35,7 @@ export function HowItWorksSteps() {
           className="flex flex-col justify-between rounded-2xl border border-[#E8ECF2] bg-white p-6"
         >
           <div>
-            <span className="font-mono text-xs font-semibold text-[#236BFE]">
+            <span className="font-mono text-xs font-semibold text-[#1B5BE0]">
               STEP {step.number}
             </span>
             <h3 className="mt-3 text-lg font-semibold tracking-[-0.015em] text-[#101828]">

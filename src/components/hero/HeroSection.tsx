@@ -51,7 +51,7 @@ export function HeroSection() {
               <span>Intercity · Daily commute · Local trips</span>
               <Link
                 href="#route-demo"
-                className="inline-flex items-center gap-1 font-medium text-[#236BFE] hover:underline"
+                className="inline-flex items-center gap-1 font-medium text-[#1B5BE0] hover:underline"
               >
                 <span>See Ahmedabad → Bhavnagar demo</span>
                 <ChevronDown className="h-3.5 w-3.5" />

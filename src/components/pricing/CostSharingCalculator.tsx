@@ -27,7 +27,7 @@ export function CostSharingCalculator() {
     <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6 shadow-sm sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E8ECF2] pb-5">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#236BFE]/10 px-3 py-1 text-xs font-medium text-[#236BFE]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#236BFE]/10 px-3 py-1 text-xs font-medium text-[#1B5BE0]">
             <Calculator className="h-3.5 w-3.5" />
             <span>Educational Demo · Illustrative Example Values</span>
           </div>
@@ -95,7 +95,7 @@ export function CostSharingCalculator() {
               >
                 Passenger&apos;s Segment Distance (Example)
               </label>
-              <span className="font-mono font-semibold text-[#236BFE]">
+              <span className="font-mono font-semibold text-[#1B5BE0]">
                 {clampedPassengerKm} km
               </span>
             </div>

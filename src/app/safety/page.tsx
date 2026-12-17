@@ -94,7 +94,7 @@ export default function SafetyPage() {
       <SectionContainer variant="light">
         <Breadcrumbs items={[{ label: "Safety & Trust" }]} />
         <div className="max-w-3xl space-y-4">
-          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#16A36A]">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#117A4F]">
             Trust &amp; Verification Architecture
           </span>
           <h1 className="text-4xl font-semibold tracking-[-0.03em] text-[#101828] sm:text-5xl">
@@ -129,7 +129,7 @@ export default function SafetyPage() {
 
       <SectionContainer variant="white">
         <div className="max-w-2xl space-y-2">
-          <span className="font-mono text-xs uppercase tracking-wider text-[#236BFE]">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#1B5BE0]">
             Role Verification Matrix
           </span>
           <h2 className="text-2xl font-semibold text-[#101828] sm:text-3xl">
@@ -154,7 +154,7 @@ export default function SafetyPage() {
                   <td className="px-6 py-4 font-medium text-[#101828]">
                     {row.role}
                   </td>
-                  <td className="px-6 py-4 text-[#236BFE] font-medium">
+                  <td className="px-6 py-4 text-[#1B5BE0] font-medium">
                     {row.documents}
                   </td>
                   <td className="px-6 py-4 text-[#667085]">{row.notes}</td>

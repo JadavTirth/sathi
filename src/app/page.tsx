@@ -123,7 +123,7 @@ export default function HomePage() {
       <SectionContainer variant="white">
         <ScrollReveal>
           <div className="max-w-2xl space-y-3">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#236BFE]">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
               The Problem
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
@@ -164,7 +164,7 @@ export default function HomePage() {
       <SectionContainer variant="light">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <ScrollReveal className="space-y-4 lg:col-span-6">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#236BFE]">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
               The Solution
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
@@ -197,7 +197,7 @@ export default function HomePage() {
           <ScrollReveal delay={0.1} className="lg:col-span-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#236BFE]">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#1B5BE0]">
                   Three Trip Types
                 </p>
                 <p className="mt-2 text-lg font-semibold text-[#101828]">
@@ -209,7 +209,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#16A36A]">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#117A4F]">
                   Vehicle Rules
                 </p>
                 <p className="mt-2 text-lg font-semibold text-[#101828]">
@@ -229,7 +229,7 @@ export default function HomePage() {
       <SectionContainer variant="white">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#236BFE]">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
               How It Works
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
@@ -238,7 +238,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#236BFE] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#1B5BE0] hover:underline"
           >
             <span>Detailed driver &amp; passenger timelines</span>
             <ArrowRight className="h-4 w-4" />
@@ -283,7 +283,7 @@ export default function HomePage() {
       <SectionContainer variant="white">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#16A36A]">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#117A4F]">
               Trust &amp; Verification Architecture
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
@@ -297,7 +297,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/safety"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#236BFE] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#1B5BE0] hover:underline"
           >
             <span>Read full safety architecture</span>
             <ArrowRight className="h-4 w-4" />
@@ -315,7 +315,7 @@ export default function HomePage() {
       <SectionContainer variant="light">
         <div className="mx-auto mb-16 max-w-3xl space-y-6">
           <div className="space-y-2 text-center">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#236BFE]">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
               Clarity &amp; Transparency
             </span>
             <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#101828] sm:text-3xl">

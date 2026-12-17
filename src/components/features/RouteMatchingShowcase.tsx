@@ -19,7 +19,7 @@ export function RouteMatchingShowcase() {
       <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E8ECF2] pb-5">
           <div>
-            <span className="rounded-full bg-[#236BFE]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#236BFE]">
+            <span className="rounded-full bg-[#236BFE]/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#1B5BE0]">
               Interactive Demo · Alternative Road Selection
             </span>
             <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-[#101828]">
@@ -56,7 +56,7 @@ export function RouteMatchingShowcase() {
                     {road.totalDistanceKm} km (demo)
                   </span>
                 </div>
-                <p className="mt-2 text-sm font-medium text-[#236BFE]">
+                <p className="mt-2 text-sm font-medium text-[#1B5BE0]">
                   {road.corridor}
                 </p>
                 <p className="mt-1.5 text-xs text-[#667085]">{road.highlight}</p>
@@ -65,7 +65,7 @@ export function RouteMatchingShowcase() {
                     <Clock className="h-3.5 w-3.5 text-[#667085]" />
                     {road.estimatedDuration}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#16A36A]">
+                  <span className="inline-flex items-center gap-1 text-[#117A4F]">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     {road.activeDemoCars} illustrative trip(s)
                   </span>

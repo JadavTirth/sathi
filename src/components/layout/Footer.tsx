@@ -75,7 +75,7 @@ export function Footer() {
                 <span
                   key={item.label}
                   title="Social channel configurable prior to launch"
-                  className="cursor-default text-[#98A2B3]"
+                  className="cursor-default text-[#667085]"
                 >
                   {item.label} (Soon)
                 </span>

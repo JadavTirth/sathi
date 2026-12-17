@@ -66,23 +66,27 @@ function RoadEnvironment({
     if (!reducedMotion) {
       const targetCamX = pointerX * 0.45;
       const targetCamY = 2.5 + pointerY * 0.24;
+      const dx = Math.abs(state.camera.position.x - targetCamX);
+      const dy = Math.abs(state.camera.position.y - targetCamY);
+
       state.camera.position.x = THREE.MathUtils.lerp(
         state.camera.position.x,
         targetCamX,
-        Math.min(1, delta * 2.8)
+        Math.min(1, delta * 4.5)
       );
       state.camera.position.y = THREE.MathUtils.lerp(
         state.camera.position.y,
         targetCamY,
-        Math.min(1, delta * 2.8)
+        Math.min(1, delta * 4.5)
       );
       state.camera.lookAt(0, 0.72, -0.1);
 
-      if (dashGroupRef.current) {
-        dashGroupRef.current.position.x -= delta * 2.2;
+      if (dashGroupRef.current && (dx > 0.002 || dy > 0.002)) {
+        dashGroupRef.current.position.x -= delta * 1.8;
         if (dashGroupRef.current.position.x < -2.4) {
           dashGroupRef.current.position.x = 0;
         }
+        state.invalidate();
       }
     }
   });
@@ -228,6 +232,7 @@ export function Hero3DScene() {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [hoveredMarkerId, setHoveredMarkerId] = useState<string | null>(null);
   const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
+  const [isInteracting, setIsInteracting] = useState(false);
 
   const activeMarkerId = hoveredMarkerId || selectedMarkerId;
   const activeMarker = heroRouteMarkers.find((m) => m.id === activeMarkerId);
@@ -241,6 +246,7 @@ export function Hero3DScene() {
     const rect = event.currentTarget.getBoundingClientRect();
     const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    setIsInteracting(true);
     setPointer({ x: nx, y: ny });
   };
 
@@ -248,14 +254,21 @@ export function Hero3DScene() {
     <div
       ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setPointer({ x: 0, y: 0 })}
+      onMouseLeave={() => {
+        setIsInteracting(false);
+        setPointer({ x: 0, y: 0 });
+      }}
       className="relative h-[380px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#081121] shadow-[0_24px_60px_-20px_rgba(8,17,33,0.7)] sm:h-[440px] lg:h-[500px]"
     >
       <WebGLBoundary fallback={<HeroWebGLFallback />}>
         <Canvas
           dpr={[1, isMobile ? 1.15 : 1.5]}
           camera={{ position: [0, 2.5, 7.1], fov: 40 }}
-          frameloop={isVisible && !reducedMotion ? "always" : "demand"}
+          frameloop={
+            isVisible && !reducedMotion && (isInteracting || Boolean(activeMarkerId))
+              ? "always"
+              : "demand"
+          }
           gl={{ antialias: true, powerPreference: "default" }}
         >
           <RoadEnvironment
