@@ -22,7 +22,7 @@ export function BrandLogo({
         "group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236BFE] rounded-md",
         className
       )}
-      aria-label={`${brandConfig.name} home`}
+      aria-label={`${brandConfig.name} Preview`}
     >
       <span
         className={cn(
@@ -65,7 +65,7 @@ export function BrandLogo({
               "hidden rounded px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider sm:inline-block",
               isLightText
                 ? "bg-white/10 text-[#72C8FF]"
-                : "bg-[#E8ECF2]/80 text-[#667085]"
+                : "bg-[#E8ECF2] text-[#475467]"
             )}
           >
             Preview
