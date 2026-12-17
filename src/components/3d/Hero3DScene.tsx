@@ -1,8 +1,7 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment } from "@react-three/drei";
 import * as THREE from "three";
 import { VehicleModel } from "./VehicleModel";
 import {
@@ -14,11 +13,42 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useInViewVisibility } from "@/hooks/useInViewVisibility";
 
+function GroundSoftShadow({ position }: { position: [number, number, number] }) {
+  const shadowTexture = useMemo(() => {
+    if (typeof document === "undefined") return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = 256;
+    canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    const grad = ctx.createRadialGradient(128, 64, 12, 128, 64, 118);
+    grad.addColorStop(0, "rgba(2, 6, 23, 0.78)");
+    grad.addColorStop(0.6, "rgba(2, 6, 23, 0.35)");
+    grad.addColorStop(1, "rgba(2, 6, 23, 0)");
+
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 128);
+    const texture = new THREE.CanvasTexture(canvas);
+    return texture;
+  }, []);
+
+  if (!shadowTexture) return null;
+
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={position}>
+      <planeGeometry args={[5.2, 2.5]} />
+      <meshBasicMaterial map={shadowTexture} transparent depthWrite={false} />
+    </mesh>
+  );
+}
+
 function RoadEnvironment({
   pointerX,
   pointerY,
   activeMarkerId,
   onHoverMarker,
+  onSelectMarker,
   particleCount,
   reducedMotion,
 }: {
@@ -26,6 +56,7 @@ function RoadEnvironment({
   pointerY: number;
   activeMarkerId: string | null;
   onHoverMarker: (id: string | null) => void;
+  onSelectMarker: (id: string) => void;
   particleCount: number;
   reducedMotion: boolean;
 }) {
@@ -34,7 +65,7 @@ function RoadEnvironment({
   useFrame((state, delta) => {
     if (!reducedMotion) {
       const targetCamX = pointerX * 0.45;
-      const targetCamY = 2.15 + pointerY * 0.25;
+      const targetCamY = 2.5 + pointerY * 0.24;
       state.camera.position.x = THREE.MathUtils.lerp(
         state.camera.position.x,
         targetCamX,
@@ -45,7 +76,7 @@ function RoadEnvironment({
         targetCamY,
         Math.min(1, delta * 2.8)
       );
-      state.camera.lookAt(0, 0.55, -0.25);
+      state.camera.lookAt(0, 0.72, -0.1);
 
       if (dashGroupRef.current) {
         dashGroupRef.current.position.x -= delta * 2.2;
@@ -61,21 +92,19 @@ function RoadEnvironment({
       <color attach="background" args={["#081121"]} />
       <fog attach="fog" args={["#081121", 10, 24]} />
 
-      <ambientLight intensity={0.48} />
+      {/* 100% local procedural lighting — zero external HDRI network calls */}
+      <hemisphereLight args={["#93c5fd", "#0b1629", 0.95]} />
       <directionalLight
-        position={[5, 8, 5]}
-        intensity={1.65}
+        position={[5, 8, 6]}
+        intensity={1.9}
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
         color="#f8fbff"
       />
-      <pointLight position={[-5, 3, -3]} intensity={1.1} color="#236BFE" />
-      <pointLight position={[4, 2.5, 2]} intensity={0.8} color="#72C8FF" />
-
-      <Suspense fallback={null}>
-        <Environment preset="city" environmentIntensity={0.4} />
-      </Suspense>
+      <directionalLight position={[-5, 4, -4]} intensity={0.85} color="#72C8FF" />
+      <pointLight position={[-4, 3, 2]} intensity={1.2} color="#236BFE" />
+      <pointLight position={[4, 2.8, 3]} intensity={1.0} color="#72C8FF" />
 
       {/* Minimal architectural road deck */}
       <mesh
@@ -90,19 +119,19 @@ function RoadEnvironment({
       {/* Road strip surface */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.008, 0.1]}
+        position={[0, 0.008, 0.3]}
         receiveShadow
       >
-        <planeGeometry args={[26, 3.4]} />
+        <planeGeometry args={[26, 3.6]} />
         <meshStandardMaterial color="#11203a" roughness={0.78} metalness={0.12} />
       </mesh>
 
       {/* Subtle highway edge lines */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, 1.75]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, 2.05]}>
         <planeGeometry args={[26, 0.04]} />
-        <meshStandardMaterial color="#236BFE" emissive="#236BFE" emissiveIntensity={0.6} />
+        <meshStandardMaterial color="#236BFE" emissive="#236BFE" emissiveIntensity={0.7} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, -1.55]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, -1.45]}>
         <planeGeometry args={[26, 0.04]} />
         <meshStandardMaterial color="#72C8FF" transparent opacity={0.35} />
       </mesh>
@@ -113,7 +142,7 @@ function RoadEnvironment({
           <mesh
             key={i}
             rotation={[-Math.PI / 2, 0, 0]}
-            position={[-12 + i * 2.4, 0.015, 0.1]}
+            position={[-12 + i * 2.4, 0.015, 0.3]}
           >
             <planeGeometry args={[1.0, 0.05]} />
             <meshStandardMaterial color="#64748b" transparent opacity={0.55} />
@@ -125,23 +154,18 @@ function RoadEnvironment({
         pointerX={pointerX}
         pointerY={pointerY}
         reducedMotion={reducedMotion}
-        position={[0, 0.02, 0.25]}
+        position={[0, 0.02, 0.65]}
+        scale={0.82}
       />
+
+      <GroundSoftShadow position={[0, 0.018, 0.65]} />
 
       <FloatingRouteMarkers
         activeMarkerId={activeMarkerId}
         onHoverMarker={onHoverMarker}
+        onSelectMarker={onSelectMarker}
         particleCount={particleCount}
         reducedMotion={reducedMotion}
-      />
-
-      <ContactShadows
-        position={[0, 0.02, 0.25]}
-        opacity={0.55}
-        scale={10}
-        blur={2.2}
-        far={3}
-        color="#020617"
       />
     </>
   );
@@ -149,7 +173,7 @@ function RoadEnvironment({
 
 function HeroWebGLFallback() {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#081121] p-6 navy-grid-bg">
+    <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#081121] p-6 pt-16 pb-16 navy-grid-bg">
       <div className="flex items-center justify-between">
         <span className="font-mono text-xs text-[#72C8FF]">
           ROUTE PREVIEW · 2D ARCHITECTURAL VIEW
@@ -160,23 +184,23 @@ function HeroWebGLFallback() {
       </div>
 
       <svg
-        viewBox="0 0 600 240"
+        viewBox="0 0 600 220"
         className="my-auto w-full"
         role="img"
         aria-label="Illustrative route diagram from Ahmedabad through Dholera and Sihor to Bhavnagar"
       >
         <path
-          d="M40 165 C 160 165, 190 95, 300 110 C 410 125, 450 85, 560 85"
+          d="M40 155 C 160 155, 190 85, 300 100 C 410 115, 450 75, 560 75"
           fill="none"
           stroke="#236BFE"
           strokeWidth="3.5"
           strokeLinecap="round"
         />
         {[
-          { x: 40, y: 165, name: "Ahmedabad" },
-          { x: 215, y: 120, name: "Dholera" },
-          { x: 390, y: 112, name: "Sihor" },
-          { x: 560, y: 85, name: "Bhavnagar" },
+          { x: 40, y: 155, name: "Ahmedabad" },
+          { x: 215, y: 110, name: "Dholera" },
+          { x: 390, y: 102, name: "Sihor" },
+          { x: 560, y: 75, name: "Bhavnagar" },
         ].map((stop) => (
           <g key={stop.name}>
             <circle cx={stop.x} cy={stop.y} r="7" fill="#72C8FF" />
@@ -207,9 +231,15 @@ export function Hero3DScene() {
   const reducedMotion = useReducedMotion();
   const isMobile = useMediaQuery("(max-width: 768px)");
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
+  const [hoveredMarkerId, setHoveredMarkerId] = useState<string | null>(null);
+  const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
 
+  const activeMarkerId = hoveredMarkerId || selectedMarkerId;
   const activeMarker = heroRouteMarkers.find((m) => m.id === activeMarkerId);
+
+  const handleToggleSelect = (id: string) => {
+    setSelectedMarkerId((prev) => (prev === id ? null : id));
+  };
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
     if (reducedMotion || isMobile) return;
@@ -230,7 +260,7 @@ export function Hero3DScene() {
         <Canvas
           shadows
           dpr={[1, isMobile ? 1.25 : 1.75]}
-          camera={{ position: [0, 2.2, 6.7], fov: 40 }}
+          camera={{ position: [0, 2.5, 7.1], fov: 40 }}
           frameloop={isVisible && !reducedMotion ? "always" : "demand"}
           gl={{ antialias: true, powerPreference: "high-performance" }}
         >
@@ -238,7 +268,8 @@ export function Hero3DScene() {
             pointerX={pointer.x}
             pointerY={pointer.y}
             activeMarkerId={activeMarkerId}
-            onHoverMarker={setActiveMarkerId}
+            onHoverMarker={setHoveredMarkerId}
+            onSelectMarker={handleToggleSelect}
             particleCount={isMobile ? 14 : 28}
             reducedMotion={reducedMotion}
           />
@@ -254,19 +285,17 @@ export function Hero3DScene() {
         >
           {heroRouteMarkers.map((marker, idx) => {
             const isSelected = activeMarkerId === marker.id;
+            const isLocked = selectedMarkerId === marker.id;
             return (
               <div key={marker.id} className="inline-flex items-center gap-1.5">
                 <button
                   type="button"
-                  onMouseEnter={() => setActiveMarkerId(marker.id)}
-                  onMouseLeave={() => setActiveMarkerId(null)}
-                  onFocus={() => setActiveMarkerId(marker.id)}
-                  onBlur={() => setActiveMarkerId(null)}
-                  onClick={() =>
-                    setActiveMarkerId((prev) =>
-                      prev === marker.id ? null : marker.id
-                    )
-                  }
+                  aria-pressed={isLocked}
+                  onMouseEnter={() => setHoveredMarkerId(marker.id)}
+                  onMouseLeave={() => setHoveredMarkerId(null)}
+                  onFocus={() => setHoveredMarkerId(marker.id)}
+                  onBlur={() => setHoveredMarkerId(null)}
+                  onClick={() => handleToggleSelect(marker.id)}
                   className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#72C8FF] ${
                     isSelected
                       ? "border-[#72C8FF] bg-[#236BFE] text-white shadow-md"
@@ -297,7 +326,7 @@ export function Hero3DScene() {
           </span>
         </div>
         <span className="hidden font-mono text-[11px] text-[#72C8FF] sm:inline">
-          Hover route pins · Move cursor for parallax
+          Click or hover stops · Move cursor for parallax
         </span>
       </div>
     </div>

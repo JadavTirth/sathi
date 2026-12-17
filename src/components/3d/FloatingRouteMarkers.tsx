@@ -17,28 +17,28 @@ export const heroRouteMarkers: MarkerStop[] = [
     id: "ahmedabad",
     label: "Ahmedabad",
     sublabel: "Start · 3 open seats",
-    position: [-2.45, 0.72, -1.4],
+    position: [-2.65, 1.38, -1.35],
     accent: "#236BFE",
   },
   {
     id: "dholera",
     label: "Dholera",
     sublabel: "Stop 2 · Intermediate pickup",
-    position: [-0.82, 0.8, -1.15],
+    position: [-0.9, 1.72, -1.25],
     accent: "#72C8FF",
   },
   {
     id: "sihor",
     label: "Sihor",
     sublabel: "Stop 3 · Seat handoff",
-    position: [0.85, 0.8, -1.1],
+    position: [0.92, 1.72, -1.25],
     accent: "#16A36A",
   },
   {
     id: "bhavnagar",
     label: "Bhavnagar",
     sublabel: "Destination · Segment complete",
-    position: [2.45, 0.72, -1.4],
+    position: [2.65, 1.38, -1.35],
     accent: "#72C8FF",
   },
 ];
@@ -46,6 +46,7 @@ export const heroRouteMarkers: MarkerStop[] = [
 interface FloatingRouteMarkersProps {
   activeMarkerId: string | null;
   onHoverMarker: (id: string | null) => void;
+  onSelectMarker: (id: string) => void;
   particleCount: number;
   reducedMotion: boolean;
 }
@@ -53,6 +54,7 @@ interface FloatingRouteMarkersProps {
 export function FloatingRouteMarkers({
   activeMarkerId,
   onHoverMarker,
+  onSelectMarker,
   particleCount,
   reducedMotion,
 }: FloatingRouteMarkersProps) {
@@ -68,13 +70,12 @@ export function FloatingRouteMarkers({
   );
 
   const tubeGeometry = useMemo(
-    () => new THREE.TubeGeometry(curve, 64, 0.025, 8, false),
+    () => new THREE.TubeGeometry(curve, 64, 0.028, 8, false),
     [curve]
   );
 
   const particleOffsets = useMemo(
-    () =>
-      Array.from({ length: particleCount }, (_, i) => i / particleCount),
+    () => Array.from({ length: particleCount }, (_, i) => i / particleCount),
     [particleCount]
   );
 
@@ -96,14 +97,14 @@ export function FloatingRouteMarkers({
 
   return (
     <group>
-      {/* Glowing spline connecting the four stops */}
+      {/* Glowing spline connecting the four stops above the car */}
       <mesh geometry={tubeGeometry}>
         <meshStandardMaterial
           color="#236BFE"
           emissive="#236BFE"
-          emissiveIntensity={1.1}
+          emissiveIntensity={1.25}
           transparent
-          opacity={0.75}
+          opacity={0.85}
         />
       </mesh>
 
@@ -112,17 +113,17 @@ export function FloatingRouteMarkers({
         ref={instancedRef}
         args={[undefined, undefined, particleCount]}
       >
-        <sphereGeometry args={[0.045, 10, 10]} />
+        <sphereGeometry args={[0.048, 10, 10]} />
         <meshStandardMaterial
           color="#72C8FF"
           emissive="#72C8FF"
-          emissiveIntensity={2}
+          emissiveIntensity={2.2}
         />
       </instancedMesh>
 
       {/* Interactive 3D route stop pins */}
       {heroRouteMarkers.map((marker) => {
-        const isHovered = activeMarkerId === marker.id;
+        const isHighlighted = activeMarkerId === marker.id;
         return (
           <group
             key={marker.id}
@@ -132,14 +133,18 @@ export function FloatingRouteMarkers({
               onHoverMarker(marker.id);
             }}
             onPointerOut={() => onHoverMarker(null)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelectMarker(marker.id);
+            }}
           >
             {/* Vertical tether to ground */}
             <mesh position={[0, -marker.position[1] / 2, 0]}>
-              <cylinderGeometry args={[0.014, 0.014, marker.position[1], 8]} />
+              <cylinderGeometry args={[0.012, 0.012, marker.position[1], 8]} />
               <meshStandardMaterial
                 color={marker.accent}
                 transparent
-                opacity={isHovered ? 0.9 : 0.55}
+                opacity={isHighlighted ? 0.9 : 0.45}
               />
             </mesh>
 
@@ -147,24 +152,24 @@ export function FloatingRouteMarkers({
             <mesh
               rotation={[-Math.PI / 2, 0, 0]}
               position={[0, -marker.position[1] + 0.02, 0]}
-              scale={isHovered ? 1.45 : 1}
+              scale={isHighlighted ? 1.45 : 1}
             >
-              <ringGeometry args={[0.12, 0.17, 24]} />
+              <ringGeometry args={[0.11, 0.16, 24]} />
               <meshStandardMaterial
                 color={marker.accent}
                 emissive={marker.accent}
-                emissiveIntensity={isHovered ? 1.8 : 0.7}
+                emissiveIntensity={isHighlighted ? 1.8 : 0.7}
                 side={THREE.DoubleSide}
               />
             </mesh>
 
             {/* Elevated marker sphere */}
-            <mesh scale={isHovered ? 1.4 : 1}>
-              <sphereGeometry args={[0.12, 20, 20]} />
+            <mesh scale={isHighlighted ? 1.38 : 1}>
+              <sphereGeometry args={[0.11, 20, 20]} />
               <meshStandardMaterial
                 color={marker.accent}
                 emissive={marker.accent}
-                emissiveIntensity={isHovered ? 2.4 : 1.2}
+                emissiveIntensity={isHighlighted ? 2.4 : 1.25}
               />
             </mesh>
           </group>
