@@ -12,10 +12,15 @@ import {
   MessageSquare,
   Star,
   ArrowRight,
+  Building2,
+  Briefcase,
+  Bike,
+  Split,
 } from "lucide-react";
 import { brandConfig, buildPageMetadata } from "@/config/brand";
 import { homeFaqs } from "@/data/platform";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { RideSearchWidget } from "@/components/search/RideSearchWidget";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { GsapScrollBand } from "@/components/animations/GsapScrollBand";
 import { ScrollReveal } from "@/components/interactions/ScrollReveal";
@@ -23,7 +28,9 @@ import { HowItWorksSteps } from "@/components/features/HowItWorksSteps";
 import { InteractiveRouteMap } from "@/components/routes/InteractiveRouteMap";
 import { DriverFeatureSection } from "@/components/features/DriverFeatureSection";
 import { PassengerFeatureSection } from "@/components/features/PassengerFeatureSection";
+import { InteractiveTabs } from "@/components/interactions/InteractiveTabs";
 import { SafetyFeatureCard } from "@/components/safety/SafetyFeatureCard";
+import { MobileAppShowcase } from "@/components/features/MobileAppShowcase";
 import { FaqAccordion } from "@/components/common/FaqAccordion";
 import { FinalCtaBanner } from "@/components/common/FinalCtaBanner";
 
@@ -51,6 +58,30 @@ const problems = [
     title: "Travelling the same road without meeting",
     description:
       "Someone heading to an intermediate town or village like Dholera or Sihor has no clear way to find a car already passing there.",
+  },
+];
+
+const travelCategories = [
+  {
+    icon: Building2,
+    title: "Intercity Highways",
+    badge: "Car Only (>50 km)",
+    description:
+      "Regional drives between cities and highway towns—like Bhavnagar to Ahmedabad—where intermediate passengers can join or exit anywhere along the corridor.",
+  },
+  {
+    icon: Briefcase,
+    title: "Daily Office Commute",
+    badge: "Recurring Schedules",
+    description:
+      "Fixed-time morning and evening drives saved once as a weekly schedule so daily commuters on the same corridor share seats automatically.",
+  },
+  {
+    icon: Bike,
+    title: "Local Cross-Town Trips",
+    badge: "Car or Bike (≤50 km)",
+    description:
+      "Short rides across town up to the initial 50 km threshold support both car and two-wheeler seat sharing on one unified matching engine.",
   },
 ];
 
@@ -116,23 +147,45 @@ const safetyItems = [
 export default function HomePage() {
   return (
     <>
-      {/* B. Hero Section */}
+      {/* 1. Cinematic 3D Highway Hero */}
       <HeroSection />
 
-      {/* C. Problem Section */}
-      <SectionContainer variant="white">
+      {/* 2. Floating Interactive Ride-Search Widget */}
+      <RideSearchWidget />
+
+      {/* 3. Problem and Solution Storytelling */}
+      <SectionContainer variant="light" className="pt-16 sm:pt-20">
         <ScrollReveal>
-          <div className="max-w-2xl space-y-3">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
-              The Problem
-            </span>
-            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
-              Millions of kilometres driven. Mostly empty seats.
-            </h2>
-            <p className="text-base text-[#667085]">
-              Existing city-only ride apps overlook intercity highways, regional
-              commuters, and small towns along the road.
-            </p>
+          <div className="grid items-end gap-8 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-7">
+              <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
+                Problem &amp; Solution
+              </span>
+              <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
+                One Road. Multiple Destinations. Shared Costs.
+              </h2>
+              <p className="text-base leading-relaxed text-[#667085]">
+                Existing metro-only carpool apps overlook intercity highways and
+                smaller towns. {brandConfig.name} connects empty seats in
+                private vehicles with travellers already moving along the same
+                road.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+              <Link
+                href="/route-matching"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#101828] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1D2939]"
+              >
+                <span>See Route Matching</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/cost-sharing"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E8ECF2] bg-white px-4 py-2.5 text-sm font-medium text-[#101828] hover:bg-[#F8F9FB]"
+              >
+                <span>Cost Calculator</span>
+              </Link>
+            </div>
           </div>
         </ScrollReveal>
 
@@ -143,9 +196,9 @@ export default function HomePage() {
               <div
                 key={problem.title}
                 data-gsap-item
-                className="rounded-2xl border border-[#E8ECF2] bg-[#F8F9FB] p-6"
+                className="rounded-2xl border border-[#E8ECF2] bg-white p-6"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-[#E8ECF2] text-[#236BFE]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8ECF2] bg-[#F8F9FB] text-[#236BFE]">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold tracking-[-0.015em] text-[#101828]">
@@ -160,79 +213,138 @@ export default function HomePage() {
         </GsapScrollBand>
       </SectionContainer>
 
-      {/* D. Solution Section */}
-      <SectionContainer variant="light">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <ScrollReveal className="space-y-4 lg:col-span-6">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
-              The Solution
-            </span>
-            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
-              One Road. Multiple Destinations. Shared Costs.
-            </h2>
-            <p className="text-base leading-relaxed text-[#667085]">
-              Instead of treating a trip as a single locked origin-to-destination
-              ticket, {brandConfig.name} models every seat across road segments.
-              Passengers can board and alight anywhere along the host&apos;s
-              route—whether for an intercity highway trip, a daily office
-              commute, or a local ride across town.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/route-matching"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#101828] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1D2939]"
-              >
-                <span>See Smart Route Matching</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/cost-sharing"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#E8ECF2] bg-white px-4 py-2.5 text-sm font-medium text-[#101828] hover:bg-[#F8F9FB]"
-              >
-                <span>Open Cost-Sharing Calculator</span>
-              </Link>
+      {/* 4. Segment-Based Booking Visualization */}
+      <SectionContainer variant="white">
+        <ScrollReveal>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
+                <Split className="h-3.5 w-3.5" />
+                Segment-Based Seat Architecture
+              </span>
+              <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
+                One physical seat can serve two passengers on the same drive.
+              </h2>
+              <p className="text-base leading-relaxed text-[#667085]">
+                Instead of locking a seat for the full origin-to-destination
+                trip, availability is tracked road segment by road segment—so a
+                seat vacated at Sihor immediately opens for another passenger
+                continuing to Bhavnagar.
+              </p>
             </div>
-          </ScrollReveal>
 
-          <ScrollReveal delay={0.1} className="lg:col-span-6">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#1B5BE0]">
-                  Three Trip Types
-                </p>
-                <p className="mt-2 text-lg font-semibold text-[#101828]">
-                  One Matching Engine
-                </p>
-                <p className="mt-2 text-sm text-[#667085]">
-                  Intercity highways, daily office commutes with weekly
-                  schedules, and short local trips across town.
-                </p>
+            <div className="rounded-2xl border border-[#E8ECF2] bg-[#F8F9FB] p-6 sm:p-8 lg:col-span-7">
+              <div className="flex items-center justify-between text-xs font-mono text-[#667085]">
+                <span>AHMEDABAD (0 KM)</span>
+                <span>SIHOR (152 KM)</span>
+                <span>BHAVNAGAR (174 KM)</span>
               </div>
-              <div className="rounded-2xl border border-[#E8ECF2] bg-white p-6">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#117A4F]">
-                  Vehicle Rules
-                </p>
-                <p className="mt-2 text-lg font-semibold text-[#101828]">
-                  Car &amp; Bike Flexibility
-                </p>
-                <p className="mt-2 text-sm text-[#667085]">
-                  Short trips (initial 50 km threshold) support car or bike;
-                  longer regional journeys are car only.
-                </p>
+
+              <div className="mt-4 space-y-3">
+                <div>
+                  <span className="mb-1.5 block text-xs font-semibold text-[#101828]">
+                    Seat 1 — Reused at Sihor Handoff
+                  </span>
+                  <div className="grid grid-cols-12 gap-2 text-xs font-medium">
+                    <div className="col-span-8 rounded-xl bg-[#1B5BE0] px-3.5 py-3 text-white">
+                      Passenger A: Ahmedabad → Sihor
+                    </div>
+                    <div className="col-span-4 rounded-xl bg-[#117A4F] px-3.5 py-3 text-white">
+                      Passenger B: Sihor → Bhavnagar
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="mb-1.5 block text-xs font-semibold text-[#101828]">
+                    Seats 2 &amp; 3 — Open Across Any Segment
+                  </span>
+                  <div className="rounded-xl border border-dashed border-[#CFD7E3] bg-white px-4 py-3 text-xs text-[#667085]">
+                    Available for full-corridor or intermediate village pickups
+                    (e.g., Dholera → Sihor)
+                  </div>
+                </div>
               </div>
             </div>
-          </ScrollReveal>
-        </div>
+          </div>
+        </ScrollReveal>
       </SectionContainer>
 
-      {/* E. How It Works */}
+      {/* 5. Interactive Gujarat Route Map */}
+      <SectionContainer id="route-demo" variant="navy">
+        <div className="mb-10 max-w-2xl space-y-3">
+          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#72C8FF]">
+            Interactive Gujarat Route Map · Segment Engine
+          </span>
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
+            Test every stop, handoff, and overlap edge case live.
+          </h2>
+          <p className="text-base text-white/75">
+            Step through Ahmedabad → Dholera → Sihor → Bhavnagar and test how
+            atomic segment locking handles concurrent or sold-out requests.
+          </p>
+        </div>
+
+        <InteractiveRouteMap />
+      </SectionContainer>
+
+      {/* 6. Three Travel Categories */}
+      <SectionContainer variant="light">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2">
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
+              Three Travel Categories · One Matching Engine
+            </span>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
+              Built for highways, daily commutes, and short local trips.
+            </h2>
+          </div>
+          <Link
+            href="/travel"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#1B5BE0] hover:underline"
+          >
+            <span>Explore travel &amp; airport corridors</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <GsapScrollBand className="grid gap-6 md:grid-cols-3">
+          {travelCategories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <div
+                key={cat.title}
+                data-gsap-item
+                className="rounded-2xl border border-[#E8ECF2] bg-white p-6"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#236BFE]/10 text-[#236BFE]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="rounded-full border border-[#E8ECF2] bg-[#F8F9FB] px-2.5 py-0.5 font-mono text-[11px] text-[#475467]">
+                    {cat.badge}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-[#101828]">
+                  {cat.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#667085]">
+                  {cat.description}
+                </p>
+              </div>
+            );
+          })}
+        </GsapScrollBand>
+      </SectionContainer>
+
+      {/* 7. Four-Step Driver / Passenger Journey */}
       <SectionContainer variant="white">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
             <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
               How It Works
             </span>
-            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
               Four clear steps from open seat to shared road.
             </h2>
           </div>
@@ -240,7 +352,7 @@ export default function HomePage() {
             href="/how-it-works"
             className="inline-flex items-center gap-2 text-sm font-medium text-[#1B5BE0] hover:underline"
           >
-            <span>Detailed driver &amp; passenger timelines</span>
+            <span>Full 9-step &amp; 10-step workflows</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -250,49 +362,40 @@ export default function HomePage() {
         </GsapScrollBand>
       </SectionContainer>
 
-      {/* F. Interactive Route Demonstration */}
-      <SectionContainer id="route-demo" variant="navy">
-        <div className="mb-10 max-w-2xl space-y-3">
-          <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#72C8FF]">
-            Core Differentiator · Segment-Based Booking
-          </span>
-          <h2 className="text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
-            One seat can serve multiple passengers along the same highway.
-          </h2>
-          <p className="text-base text-white/75">
-            Step through our illustrative Gujarat corridor below to see how
-            Passenger A and Passenger B share Seat 1 across different segments
-            without causing a detour.
-          </p>
-        </div>
-
-        <InteractiveRouteMap />
-      </SectionContainer>
-
-      {/* G. Driver and Passenger Features */}
+      {/* 8. Driver and Passenger Showcase */}
       <SectionContainer variant="light">
-        <GsapScrollBand className="space-y-20">
-          <DriverFeatureSection />
-          <div className="border-t border-[#E8ECF2] pt-16">
-            <PassengerFeatureSection />
-          </div>
-        </GsapScrollBand>
+        <InteractiveTabs
+          tabs={[
+            {
+              id: "drivers",
+              label: "For Drivers & Hosts",
+              badge: "5 Core Controls",
+              content: <DriverFeatureSection />,
+            },
+            {
+              id: "passengers",
+              label: "For Passengers",
+              badge: "6 Core Tools",
+              content: <PassengerFeatureSection />,
+            },
+          ]}
+        />
       </SectionContainer>
 
-      {/* H. Safety and Trust */}
+      {/* 9. Trust and Safety */}
       <SectionContainer variant="white">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-2">
             <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#117A4F]">
               Trust &amp; Verification Architecture
             </span>
-            <h2 className="text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-4xl">
               Built around verified identities, RC records, and minimal data.
             </h2>
             <p className="text-base text-[#667085]">
-              Below is the verification and safety specification designed for
-              public launch. Live DigiLocker and payout integrations activate
-              only once company registration and API approvals are completed.
+              Production specification designed for launch. Live DigiLocker and
+              payout integrations activate once company registration and
+              approvals are completed.
             </p>
           </div>
           <Link
@@ -311,14 +414,19 @@ export default function HomePage() {
         </GsapScrollBand>
       </SectionContainer>
 
-      {/* FAQ + I. Final CTA */}
+      {/* 10. 3D Mobile Application Showcase */}
       <SectionContainer variant="light">
+        <MobileAppShowcase />
+      </SectionContainer>
+
+      {/* 11. FAQ + Early-Access CTA */}
+      <SectionContainer variant="white">
         <div className="mx-auto mb-16 max-w-3xl space-y-6">
           <div className="space-y-2 text-center">
             <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#1B5BE0]">
               Clarity &amp; Transparency
             </span>
-            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#101828] sm:text-3xl">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#101828] sm:text-3xl">
               Frequently Asked Questions
             </h2>
           </div>

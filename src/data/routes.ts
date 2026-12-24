@@ -142,6 +142,9 @@ export interface HeroMarkerStop {
   id: string;
   label: string;
   sublabel: string;
+  seatStatus: string;
+  seatColor: string;
+  vehicleX: number;
   position: [number, number, number];
   accent: string;
 }
@@ -150,28 +153,40 @@ export const heroRouteMarkers: HeroMarkerStop[] = [
   {
     id: "ahmedabad",
     label: "Ahmedabad",
-    sublabel: "Start · 3 open seats",
+    sublabel: "Start · Passenger A boards Seat 1 (→ Sihor)",
+    seatStatus: "Seat 1: Passenger A · 2 open",
+    seatColor: "#236BFE",
+    vehicleX: -2.4,
     position: [-2.65, 1.38, -1.35],
     accent: "#236BFE",
   },
   {
     id: "dholera",
     label: "Dholera",
-    sublabel: "Stop 2 · Intermediate pickup",
+    sublabel: "Mid-stop · Passenger A riding · 2 seats open",
+    seatStatus: "Seat 1: Passenger A · 2 open",
+    seatColor: "#72C8FF",
+    vehicleX: -0.85,
     position: [-0.9, 1.72, -1.25],
     accent: "#72C8FF",
   },
   {
     id: "sihor",
     label: "Sihor",
-    sublabel: "Stop 3 · Seat handoff",
+    sublabel: "Seat handoff · A exits, Passenger B boards Seat 1",
+    seatStatus: "Seat 1 reused: Passenger B · 2 open",
+    seatColor: "#16A36A",
+    vehicleX: 0.85,
     position: [0.92, 1.72, -1.25],
     accent: "#16A36A",
   },
   {
     id: "bhavnagar",
     label: "Bhavnagar",
-    sublabel: "Destination · Segment complete",
+    sublabel: "Destination · Seat 1 earned on 2 segments",
+    seatStatus: "Segment complete · Fuel cost split",
+    seatColor: "#16A36A",
+    vehicleX: 2.35,
     position: [2.65, 1.38, -1.35],
     accent: "#72C8FF",
   },

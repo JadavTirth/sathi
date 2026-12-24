@@ -7,6 +7,8 @@ import * as THREE from "three";
 interface VehicleModelProps {
   pointerX: number;
   pointerY: number;
+  targetX?: number;
+  seatOneColor?: string;
   reducedMotion: boolean;
   position?: [number, number, number];
   scale?: number;
@@ -15,9 +17,11 @@ interface VehicleModelProps {
 export function VehicleModel({
   pointerX,
   pointerY,
+  targetX = 0,
+  seatOneColor = "#236BFE",
   reducedMotion,
   position = [0, 0, 0],
-  scale = 0.84,
+  scale = 0.78,
 }: VehicleModelProps) {
   const groupRef = useRef<THREE.Group>(null);
   const wheelRefs = useRef<Array<THREE.Group | null>>([]);
@@ -94,12 +98,26 @@ export function VehicleModel({
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
-    const targetYaw = reducedMotion ? -0.42 : -0.42 + pointerX * 0.24;
-    const targetPitch = reducedMotion ? 0 : pointerY * 0.05;
+    const goalX = position[0] + targetX;
+    const targetYaw = reducedMotion ? -0.18 : -0.18 + pointerX * 0.2;
+    const targetPitch = reducedMotion ? 0 : pointerY * 0.04;
 
+    const dxPos = Math.abs(groupRef.current.position.x - goalX);
     const dy = Math.abs(groupRef.current.rotation.y - targetYaw);
     const dx = Math.abs(groupRef.current.rotation.x - targetPitch);
 
+    if (reducedMotion) {
+      groupRef.current.position.x = goalX;
+      groupRef.current.rotation.y = targetYaw;
+      groupRef.current.rotation.x = targetPitch;
+      return;
+    }
+
+    groupRef.current.position.x = THREE.MathUtils.lerp(
+      groupRef.current.position.x,
+      goalX,
+      Math.min(1, delta * 4.2)
+    );
     groupRef.current.rotation.y = THREE.MathUtils.lerp(
       groupRef.current.rotation.y,
       targetYaw,
@@ -111,10 +129,11 @@ export function VehicleModel({
       Math.min(1, delta * 5)
     );
 
-    if (!reducedMotion && (dy > 0.002 || dx > 0.002)) {
+    if (dxPos > 0.004 || dy > 0.002 || dx > 0.002) {
+      const wheelSpeed = dxPos > 0.01 ? 5.5 : 2.0;
       for (const wheel of wheelRefs.current) {
         if (wheel) {
-          wheel.rotation.z -= delta * 2.2;
+          wheel.rotation.z -= delta * wheelSpeed;
         }
       }
       state.invalidate();
@@ -129,13 +148,13 @@ export function VehicleModel({
   ];
 
   return (
-    <group ref={groupRef} position={position} scale={scale} rotation={[0, -0.42, 0]}>
+    <group ref={groupRef} position={position} scale={scale} rotation={[0, -0.18, 0]}>
       {/* Sculpted lower body */}
       <mesh geometry={lowerBodyGeometry}>
         <meshStandardMaterial
-          color="#dce6f5"
-          metalness={0.52}
-          roughness={0.26}
+          color="#e2eaf6"
+          metalness={0.55}
+          roughness={0.24}
         />
       </mesh>
 
@@ -153,9 +172,9 @@ export function VehicleModel({
       {/* Metallic roof trim */}
       <mesh geometry={roofCapGeometry}>
         <meshStandardMaterial
-          color="#e2eaf6"
+          color="#e8eff9"
           metalness={0.5}
-          roughness={0.24}
+          roughness={0.22}
         />
       </mesh>
 
@@ -171,7 +190,7 @@ export function VehicleModel({
         <meshStandardMaterial
           color="#72C8FF"
           emissive="#72C8FF"
-          emissiveIntensity={2.4}
+          emissiveIntensity={2.5}
         />
       </mesh>
 
@@ -185,22 +204,15 @@ export function VehicleModel({
         />
       </mesh>
 
-      {/* Subtle seat occupancy indicators visible inside cabin */}
-      {[
-        { pos: [0.24, 0.96, -0.32] as [number, number, number], active: true },
-        { pos: [0.24, 0.96, 0.32] as [number, number, number], active: true },
-        { pos: [-0.46, 0.96, -0.32] as [number, number, number], active: false },
-        { pos: [-0.46, 0.96, 0.32] as [number, number, number], active: false },
-      ].map((seat, idx) => (
-        <mesh key={idx} position={seat.pos}>
-          <sphereGeometry args={[0.07, 10, 10]} />
-          <meshStandardMaterial
-            color={seat.active ? "#16A36A" : "#72C8FF"}
-            emissive={seat.active ? "#16A36A" : "#236BFE"}
-            emissiveIntensity={seat.active ? 1.6 : 0.9}
-          />
-        </mesh>
-      ))}
+      {/* Seat occupancy indicator beacon above cabin (Driver + Seat 1 passenger handoff color + 2 open seats) */}
+      <mesh position={[-0.1, 1.44, 0]}>
+        <sphereGeometry args={[0.1, 12, 12]} />
+        <meshStandardMaterial
+          color={seatOneColor}
+          emissive={seatOneColor}
+          emissiveIntensity={2.2}
+        />
+      </mesh>
 
       {/* Four alloy wheels */}
       {wheelPositions.map((wPos, idx) => (
