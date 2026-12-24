@@ -9,7 +9,7 @@ import { ParallaxContainer } from "@/components/interactions/ParallaxContainer";
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-[#081121] pt-12 pb-24 text-white navy-grid-bg sm:pt-16 sm:pb-28">
+    <section className="relative overflow-hidden hero-bg pt-12 pb-24 text-white sm:pt-16 sm:pb-28">
       <PageContainer>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-7 lg:col-span-5">

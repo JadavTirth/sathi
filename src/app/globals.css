@@ -70,6 +70,12 @@ h3,
   background-size: 64px 64px;
 }
 
+.hero-bg {
+  background:
+    radial-gradient(120% 60% at 50% 110%, rgba(255, 150, 80, 0.35), transparent 70%),
+    linear-gradient(180deg, #070d1f 0%, #152144 65%, #3a2a4f 100%);
+}
+
 .glass-surface {
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(14px);
