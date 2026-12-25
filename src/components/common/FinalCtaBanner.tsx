@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Smartphone } from "lucide-react";
+import { brandConfig } from "@/config/brand";
 import { MagneticButton } from "@/components/interactions/MagneticButton";
 import { AppDownloadModal } from "@/components/common/AppDownloadModal";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
@@ -18,11 +19,10 @@ export function FinalCtaBanner() {
               Share the road. Share the journey. Share the cost.
             </span>
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[42px]">
-              Stop travelling alone. Start sharing the journey.
+              Your next journey starts with {brandConfig.name}.
             </h2>
             <p className="max-w-xl text-base leading-relaxed text-white/75">
-              Explore our segment-based route engine, review our verification
-              architecture, and follow progress toward public launch.
+              Get early access and be part of smarter travel.
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <MagneticButton href="/how-it-works" variant="primary" size="lg">

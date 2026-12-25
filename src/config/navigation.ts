@@ -1,7 +1,11 @@
+export type NavIconKey = "car" | "users" | "compass" | "route" | "wallet";
+
 export interface NavItem {
   label: string;
   href: string;
   description?: string;
+  icon?: NavIconKey;
+  children?: NavItem[];
 }
 
 export interface FooterColumn {
@@ -12,32 +16,56 @@ export interface FooterColumn {
 export const primaryNavItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "For Drivers", href: "/drivers" },
-  { label: "For Passengers", href: "/passengers" },
+  {
+    label: "Rides & Trips",
+    href: "/travel",
+    children: [
+      {
+        label: "For Drivers",
+        href: "/drivers",
+        icon: "car",
+        description: "Publish routes, empty seats & weekly schedules",
+      },
+      {
+        label: "For Passengers",
+        href: "/passengers",
+        icon: "users",
+        description: "Join overlapping rides & contribute toward fuel",
+      },
+      {
+        label: "City, Local & Airport Trips",
+        href: "/travel",
+        icon: "compass",
+        description: "Intercity highways, airport corridors & short trips ≤50 km",
+      },
+      {
+        label: "Smart Route Matching",
+        href: "/route-matching",
+        icon: "route",
+        description: "Explore intermediate stops & per-segment seats",
+      },
+      {
+        label: "Cost Sharing",
+        href: "/cost-sharing",
+        icon: "wallet",
+        description: "Per-km fuel expense sharing (non-taxi model)",
+      },
+    ],
+  },
   { label: "Safety", href: "/safety" },
   { label: "About", href: "/about" },
 ];
 
 export const secondaryNavItems: NavItem[] = [
   {
-    label: "Route Matching",
-    href: "/route-matching",
-    description: "Segment-based overlap & alternative roads",
-  },
-  {
-    label: "Intercity & Airport",
-    href: "/travel",
-    description: "City-to-city, village & daily commute",
-  },
-  {
-    label: "Cost Sharing",
-    href: "/cost-sharing",
-    description: "Per-kilometre fuel cost-sharing model",
-  },
-  {
     label: "Contact",
     href: "/contact",
     description: "General, investor & partnership enquiries",
+  },
+  {
+    label: "Careers",
+    href: "/careers",
+    description: "Company culture & open roles",
   },
 ];
 

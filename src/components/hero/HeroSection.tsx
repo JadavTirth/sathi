@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { HeroCTA } from "./HeroCTA";
 import { HeroStageShell } from "./HeroStageShell";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -34,11 +34,11 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-[#94A3B8]">
               <span>Intercity · Daily commute · Local trips</span>
               <Link
-                href="#route-demo"
+                href="/route-matching"
                 className="inline-flex items-center gap-1 font-medium text-[#72C8FF] hover:underline"
               >
                 <span>See Ahmedabad → Bhavnagar demo</span>
-                <ChevronDown className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>
