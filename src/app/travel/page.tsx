@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   PlaneLanding,
   Building2,
@@ -7,13 +6,12 @@ import {
   CalendarRange,
   Bike,
   Info,
-  ArrowRight,
 } from "lucide-react";
 import { buildPageMetadata } from "@/config/brand";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FeatureCard } from "@/components/features/FeatureCard";
-import { InteractiveRouteMap } from "@/components/routes/InteractiveRouteMap";
+import { TaxiHowItWorksSection } from "@/components/features/TaxiHowItWorksSection";
 
 export const metadata = buildPageMetadata(
   "Airport & Intercity Travel",
@@ -105,27 +103,7 @@ export default function TravelPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer variant="navy">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl space-y-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#72C8FF]">
-              Illustrative Highway Corridor
-            </span>
-            <h2 className="text-2xl font-semibold text-white sm:text-3xl">
-              How intermediate towns connect on an intercity trip
-            </h2>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#72C8FF] hover:underline"
-          >
-            <span>Discuss mobility partnerships</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <InteractiveRouteMap />
-      </SectionContainer>
+      <TaxiHowItWorksSection />
     </>
   );
 }

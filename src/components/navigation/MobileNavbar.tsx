@@ -3,31 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  CarFront,
-  ChevronDown,
-  Compass,
-  Route,
-  Smartphone,
-  Users,
-  Wallet,
-  X,
-} from "lucide-react";
-import {
-  primaryNavItems,
-  secondaryNavItems,
-  type NavIconKey,
-} from "@/config/navigation";
+import { ChevronDown, Smartphone, X } from "lucide-react";
+import { primaryNavItems, secondaryNavItems } from "@/config/navigation";
 import { BrandLogo } from "@/components/common/BrandLogo";
 import { cn } from "@/lib/utils";
-
-const iconMap: Record<NavIconKey, typeof CarFront> = {
-  car: CarFront,
-  users: Users,
-  compass: Compass,
-  route: Route,
-  wallet: Wallet,
-};
 
 interface MobileNavbarProps {
   open: boolean;
@@ -41,7 +20,9 @@ export function MobileNavbar({
   onOpenAppModal,
 }: MobileNavbarProps) {
   const pathname = usePathname();
-  const [expandedGroup, setExpandedGroup] = useState<string | null>("Rides & Trips");
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(
+    "Rides & Trips"
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -62,151 +43,141 @@ export function MobileNavbar({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#081121]/45 backdrop-blur-sm lg:hidden"
+      className="fixed inset-0 z-50 flex flex-col justify-between text-white lg:hidden"
+      style={{
+        backgroundImage:
+          "linear-gradient(176.37deg, #0C1024 5.57%, #0C1024 16.82%, #08131F 51.24%, #0C1024 99.86%)",
+      }}
       role="dialog"
       aria-modal="true"
       aria-label="Mobile navigation menu"
-      onClick={onClose}
     >
-      <div
-        className="ml-auto flex h-full w-full max-w-sm flex-col justify-between bg-white p-6 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="space-y-6 overflow-y-auto">
-          <div className="flex items-center justify-between border-b border-[#E8ECF2] pb-4">
-            <BrandLogo showWorkingTag />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="rounded-lg p-2 text-[#667085] hover:bg-[#F8F9FB] hover:text-[#101828]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
+      {/* Top header */}
+      <div className="flex h-16 shrink-0 items-center justify-between px-5">
+        <BrandLogo tone="light" showWorkingTag />
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close navigation menu"
+          className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
 
-          <div className="space-y-1">
-            <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-[#667085]">
-              Navigation
-            </p>
-            {primaryNavItems.map((item) => {
-              if (item.children && item.children.length > 0) {
-                const isExpanded = expandedGroup === item.label;
-                const isGroupActive = item.children.some(
-                  (child) => pathname === child.href
-                );
+      {/* Scrollable full-screen menu items */}
+      <div className="flex-1 overflow-y-auto px-5 pb-6">
+        <div className="divide-y divide-white/10">
+          {primaryNavItems.map((item) => {
+            if (item.children && item.children.length > 0) {
+              const isExpanded = expandedGroup === item.label;
+              const isGroupActive = item.children.some(
+                (child) => pathname === child.href
+              );
 
-                return (
-                  <div key={item.label} className="space-y-1">
-                    <button
-                      type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() =>
-                        setExpandedGroup((prev) =>
-                          prev === item.label ? null : item.label
-                        )
-                      }
-                      className={cn(
-                        "flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors",
-                        isGroupActive
-                          ? "bg-[#236BFE]/10 text-[#1B5BE0]"
-                          : "text-[#101828] hover:bg-[#F8F9FB]"
-                      )}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={cn(
-                          "h-4 w-4 text-[#667085] transition-transform duration-200",
-                          isExpanded && "rotate-180"
-                        )}
-                      />
-                    </button>
-
-                    {isExpanded && (
-                      <div className="ml-3 space-y-1 border-l border-[#E8ECF2] pl-3">
-                        {item.children.map((child) => {
-                          const Icon = child.icon ? iconMap[child.icon] : Compass;
-                          const childActive = pathname === child.href;
-                          return (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              onClick={onClose}
-                              className={cn(
-                                "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors",
-                                childActive
-                                  ? "bg-[#236BFE]/10 font-medium text-[#1B5BE0]"
-                                  : "text-[#475467] hover:bg-[#F8F9FB] hover:text-[#101828]"
-                              )}
-                            >
-                              <Icon className="h-4 w-4 shrink-0 text-[#236BFE]" />
-                              <span>{child.label}</span>
-                            </Link>
-                          );
-                        })}
-                      </div>
+              return (
+                <div key={item.label} className="py-1">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() =>
+                      setExpandedGroup((prev) =>
+                        prev === item.label ? null : item.label
+                      )
+                    }
+                    className={cn(
+                      "flex min-h-[56px] w-full items-center justify-between py-3 text-left text-[20px] font-normal tracking-[-0.02em] transition-colors",
+                      isGroupActive ? "text-white" : "text-[#D6E1EA]"
                     )}
-                  </div>
-                );
-              }
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-5 w-5 text-white/70 transition-transform duration-200",
+                        isExpanded && "rotate-180"
+                      )}
+                    />
+                  </button>
 
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onClose}
-                  className={cn(
-                    "block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-[#236BFE]/10 text-[#1B5BE0]"
-                      : "text-[#101828] hover:bg-[#F8F9FB]"
+                  {isExpanded && (
+                    <div className="space-y-1 pb-3 pl-3">
+                      {item.children.map((child) => {
+                        const childActive = pathname === child.href;
+                        return (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            onClick={onClose}
+                            className={cn(
+                              "flex min-h-[46px] flex-col justify-center rounded-lg px-2 py-2 text-[17px] tracking-[-0.015em] transition-colors",
+                              childActive
+                                ? "font-medium text-[#72C8FF]"
+                                : "text-white/80 hover:text-white"
+                            )}
+                          >
+                            <span>{child.label}</span>
+                            {child.description && (
+                              <span className="mt-0.5 text-xs text-white/50">
+                                {child.description}
+                              </span>
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
                   )}
-                >
-                  {item.label}
-                </Link>
+                </div>
               );
-            })}
-          </div>
+            }
 
-          <div className="space-y-1 border-t border-[#E8ECF2] pt-4">
-            <p className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-[#667085]">
-              Company &amp; Support
-            </p>
-            {secondaryNavItems.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onClose}
-                  className={cn(
-                    "block rounded-lg px-3 py-2 text-sm transition-colors",
-                    active
-                      ? "bg-[#236BFE]/10 font-medium text-[#1B5BE0]"
-                      : "text-[#667085] hover:bg-[#F8F9FB] hover:text-[#101828]"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                className={cn(
+                  "flex min-h-[56px] items-center py-3 text-[20px] font-normal tracking-[-0.02em] transition-colors",
+                  active ? "font-medium text-white" : "text-[#D6E1EA] hover:text-white"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
 
-        <div className="border-t border-[#E8ECF2] pt-4">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onOpenAppModal();
-            }}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#236BFE] px-4 py-3 text-sm font-medium text-white hover:bg-[#1B5BE0]"
-          >
-            <Smartphone className="h-4 w-4" />
-            <span>Download App</span>
-          </button>
+          {secondaryNavItems.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                className={cn(
+                  "flex min-h-[56px] items-center py-3 text-[20px] font-normal tracking-[-0.02em] transition-colors",
+                  active ? "font-medium text-white" : "text-[#D6E1EA] hover:text-white"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
+      </div>
+
+      {/* Bottom sticky action footer */}
+      <div className="shrink-0 border-t border-white/10 p-5">
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onOpenAppModal();
+          }}
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-[#0C1024] transition-colors hover:bg-white/90"
+        >
+          <Smartphone className="h-4 w-4" />
+          <span>Download App</span>
+        </button>
       </div>
     </div>
   );

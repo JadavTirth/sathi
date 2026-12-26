@@ -1,43 +1,18 @@
 import Link from "next/link";
-import { ArrowRight, CarFront, Search, Users } from "lucide-react";
 import { brandConfig, buildPageMetadata } from "@/config/brand";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { RideSearchWidget } from "@/components/search/RideSearchWidget";
 import { ServicesBentoSection } from "@/components/features/ServicesBentoSection";
 import { WhySathiEditorialSection } from "@/components/features/WhySathiEditorialSection";
 import { SectionContainer } from "@/components/layout/SectionContainer";
-import { GsapScrollBand } from "@/components/animations/GsapScrollBand";
-import { FinalCtaBanner } from "@/components/common/FinalCtaBanner";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { HomeCtaCard } from "@/components/common/HomeCtaCard";
 
 export const metadata = buildPageMetadata(
   brandConfig.tagline,
   brandConfig.description,
   "/"
 );
-
-const howItWorksSteps = [
-  {
-    step: "01",
-    icon: Search,
-    title: "Discover your journey",
-    description:
-      "Search your route or post empty seats with flexible intermediate stops.",
-  },
-  {
-    step: "02",
-    icon: Users,
-    title: "Connect with travellers",
-    description:
-      "Match with verified drivers and passengers already heading your way.",
-  },
-  {
-    step: "03",
-    icon: CarFront,
-    title: "Travel smarter together",
-    description:
-      "Share the road segment by segment and split travel costs fairly.",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -52,58 +27,68 @@ export default function HomePage() {
       {/* 4. Why Sathi? Editorial Brand Moment */}
       <WhySathiEditorialSection />
 
-      {/* 5. How It Works */}
-      <SectionContainer variant="navy">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl space-y-2">
-            <span className="font-mono text-xs font-medium uppercase tracking-wider text-[#72C8FF]">
-              How It Works
-            </span>
-            <h2 className="font-display text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
-              Three simple steps to share the road.
-            </h2>
-          </div>
-          <Link
-            href="/how-it-works"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#72C8FF] hover:underline"
-          >
-            <span>See full guide</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <GsapScrollBand className="grid gap-6 md:grid-cols-3">
-          {howItWorksSteps.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.step}
-                data-gsap-item
-                className="rounded-2xl border border-white/10 bg-[#0E1A30] p-7"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#236BFE]/15 text-[#72C8FF]">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs font-semibold text-white/45">
-                    STEP {item.step}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-xl font-semibold tracking-[-0.015em] text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">
-                  {item.description}
+      {/* 5. How It Works (Compact Ticket Strip) */}
+      <section
+        aria-label="How it works"
+        className="bg-[#081121] py-10 text-white navy-grid-bg sm:py-11"
+      >
+        <PageContainer>
+          <div className="relative overflow-hidden rounded-2xl bg-[#FBF6E8] text-[#101828]">
+            <div className="flex flex-col md:flex-row md:items-stretch">
+              <div className="flex flex-1 items-center px-6 py-6 md:px-9 md:py-8">
+                <p className="text-lg font-medium leading-relaxed text-[#101828] sm:text-xl md:text-[22px]">
+                  Add your{" "}
+                  <mark className="rounded-sm bg-[#FDE047] px-1.5 py-0.5 text-[#101828]">
+                    route
+                  </mark>
+                  , meet{" "}
+                  <mark className="rounded-sm bg-[#FDE047] px-1.5 py-0.5 text-[#101828]">
+                    people
+                  </mark>{" "}
+                  going your way, and split the{" "}
+                  <mark className="rounded-sm bg-[#FDE047] px-1.5 py-0.5 text-[#101828]">
+                    cost
+                  </mark>
+                  .
                 </p>
               </div>
-            );
-          })}
-        </GsapScrollBand>
-      </SectionContainer>
+
+              <div className="relative flex items-center border-t border-dashed border-[#101828]/25 px-6 py-5 md:w-56 md:shrink-0 md:justify-center md:border-l md:border-t-0 md:px-7 md:py-8">
+                {/* Mobile horizontal tear notches */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-[#081121] md:hidden"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-[#081121] md:hidden"
+                />
+
+                {/* Desktop vertical tear notches */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-3 -top-3 hidden h-6 w-6 rounded-full bg-[#081121] md:block"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-3 -left-3 hidden h-6 w-6 rounded-full bg-[#081121] md:block"
+                />
+
+                <Link
+                  href="/how-it-works"
+                  className="text-sm font-semibold text-[#101828] underline decoration-[#101828]/40 underline-offset-4 hover:decoration-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236BFE]"
+                >
+                  See full guide
+                </Link>
+              </div>
+            </div>
+          </div>
+        </PageContainer>
+      </section>
 
       {/* 6. Final CTA (+ Global Footer) */}
       <SectionContainer variant="light">
-        <FinalCtaBanner />
+        <HomeCtaCard />
       </SectionContainer>
     </>
   );

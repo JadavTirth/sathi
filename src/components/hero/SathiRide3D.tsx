@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { useInViewVisibility } from "@/hooks/useInViewVisibility";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { RouteStrip } from "./RouteStrip";
 
 interface HudState {
   caption: string;
@@ -75,7 +74,8 @@ export function SathiRide3D() {
   const fadeRef = useRef<HTMLDivElement | null>(null);
   const frameFnRef = useRef<((timeSeconds: number) => void) | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const elapsedRef = useRef(0);
+  // Start past the initial 0.8s loop cross-fade so frame 1 is immediately visible on load
+  const elapsedRef = useRef(0.9);
 
   const [webglUnavailable, setWebglUnavailable] = useState(() => !detectWebGLSupport());
   const [hud, setHud] = useState<HudState>({
@@ -121,7 +121,7 @@ export function SathiRide3D() {
 
     const sun = new THREE.DirectionalLight("#fff1d6", 0.95);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(512, 512);
     Object.assign(sun.shadow.camera, {
       left: -12,
       right: 12,
@@ -130,12 +130,20 @@ export function SathiRide3D() {
     });
     scene.add(sun, sun.target);
 
+    const matCache = new Map<string, THREE.MeshStandardMaterial>();
     const trackMat = (
       color: string,
       extra?: Partial<THREE.MeshStandardMaterialParameters>
     ) => {
+      if (!extra) {
+        const cached = matCache.get(color);
+        if (cached) return cached;
+      }
       const m = new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...extra });
       materials.push(m);
+      if (!extra) {
+        matCache.set(color, m);
+      }
       return m;
     };
 
@@ -738,7 +746,41 @@ export function SathiRide3D() {
   }, [isVisible, prefersReducedMotion, webglUnavailable]);
 
   if (webglUnavailable) {
-    return <RouteStrip />;
+    return (
+      <div
+        className="relative flex h-[400px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#081121] p-5 text-white sm:h-[460px] sm:p-6 lg:h-[520px]"
+        aria-label="Segment-based carpooling corridor summary from Bhavnagar to Ahmedabad"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="rounded-md border border-white/15 bg-[#081121]/80 px-2.5 py-1 text-xs font-medium text-white/95">
+            Bhavnagar → Sihor → Dholera → Ahmedabad
+          </span>
+          <span className="rounded-md border border-white/15 bg-[#081121]/85 px-2.5 py-1 font-mono text-[11px] font-medium text-[#72C8FF]">
+            Demo data
+          </span>
+        </div>
+        <div className="space-y-2 text-center">
+          <p className="text-base font-semibold text-white sm:text-lg">
+            Passenger A (Bhavnagar → Sihor) &amp; Passenger B (Sihor → Ahmedabad)
+          </p>
+          <p className="text-xs text-[#94A3B8]">
+            3D preview unavailable in this browser; Seat 1 is shared across
+            non-overlapping segments while Seats 2 and 3 stay open.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <span className="rounded-lg bg-[#16243f] px-3 py-1.5 text-xs font-medium text-[#ffd75e]">
+            Seat 1: A → B handoff at Sihor
+          </span>
+          <span className="rounded-lg bg-[#16243f] px-3 py-1.5 text-xs font-medium text-[#6ee7a8]">
+            Seat 2: open
+          </span>
+          <span className="rounded-lg bg-[#16243f] px-3 py-1.5 text-xs font-medium text-[#6ee7a8]">
+            Seat 3: open
+          </span>
+        </div>
+      </div>
+    );
   }
 
   return (

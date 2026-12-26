@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Info, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { FormInput, FormTextarea } from "./FormInput";
 import { submitContactEnquiry } from "@/services/platformService";
 import { siteConfig } from "@/config/site";
@@ -31,6 +32,9 @@ const contactSchema = z.object({
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
+
+const olaInputClass =
+  "rounded-none border-[#E0E0E0] bg-white px-3.5 py-3 text-sm text-[#101828] placeholder:text-[#667085] focus:border-[#101828] focus-visible:ring-[#101828]";
 
 export function ContactForm() {
   const [serverFeedback, setServerFeedback] = useState<{
@@ -69,7 +73,7 @@ export function ContactForm() {
     }
 
     if (cooldownActive) {
-      setSubmitError("Please wait a few seconds before submitting again.");
+      setSubmitError("Please wait a few seconds before sending again.");
       return;
     }
 
@@ -91,7 +95,7 @@ export function ContactForm() {
       }
     } catch {
       setSubmitError(
-        "Unable to submit right now. Please try again or use a configured email channel."
+        "Unable to submit right now. Please try again or use a listed email channel."
       );
     }
   };
@@ -100,20 +104,11 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-2xl border border-[#E8ECF2] bg-white p-6 shadow-sm sm:p-8"
+      className="bg-[#F2F4F7] p-7 sm:p-10"
     >
-      {!siteConfig.supabase.isConfigured && (
-        <div className="flex items-start gap-2.5 rounded-xl border border-[#E8ECF2] bg-[#F8F9FB] p-3.5 text-xs text-[#667085]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#236BFE]" />
-          <span>
-            <strong className="font-medium text-[#101828]">
-              Preview Submission Mode:
-            </strong>{" "}
-            Validation runs client-side until Supabase or an email API route is
-            configured via environment variables.
-          </span>
-        </div>
-      )}
+      <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#101828]">
+        Fill your details
+      </h2>
 
       {/* Hidden honeypot field for spam filtering */}
       <div
@@ -130,108 +125,130 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormInput
-          id="contact-name"
-          label="Full Name"
-          placeholder="Your name"
-          error={errors.name?.message}
-          {...register("name")}
-        />
-        <FormInput
-          id="contact-email"
-          type="email"
-          label="Email Address"
-          placeholder="you@domain.com"
-          error={errors.email?.message}
-          {...register("email")}
-        />
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <label
-            htmlFor="contact-type"
-            className="block text-sm font-medium text-[#101828]"
-          >
-            Enquiry Category
-          </label>
-          <select
-            id="contact-type"
-            className="w-full rounded-lg border border-[#E8ECF2] bg-[#F8F9FB] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#236BFE] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236BFE]"
-            {...register("enquiryType")}
-          >
-            <option value="general">General Enquiry</option>
-            <option value="support">Support Enquiry</option>
-            <option value="investor">Investor Enquiry</option>
-            <option value="business">Business Partnership</option>
-            <option value="airport-mobility">
-              Airport &amp; Mobility Partnership
-            </option>
-          </select>
+      <div className="mt-6 space-y-5">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <FormInput
+            id="contact-name"
+            label="Full name"
+            placeholder="Your name"
+            error={errors.name?.message}
+            className={olaInputClass}
+            {...register("name")}
+          />
+          <FormInput
+            id="contact-email"
+            type="email"
+            label="Email address"
+            placeholder="you@domain.com"
+            error={errors.email?.message}
+            className={olaInputClass}
+            {...register("email")}
+          />
         </div>
 
-        <FormInput
-          id="contact-org"
-          label="Organization (Optional)"
-          placeholder="Company, airport authority, or fund"
-          error={errors.organization?.message}
-          {...register("organization")}
-        />
-      </div>
-
-      <FormTextarea
-        id="contact-message"
-        label="Message"
-        rows={5}
-        placeholder="Tell us about your route interest, partnership inquiry, or feedback..."
-        error={errors.message?.message}
-        {...register("message")}
-      />
-
-      {submitError && (
-        <div
-          role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-        >
-          {submitError}
-        </div>
-      )}
-
-      {serverFeedback && (
-        <div
-          role="status"
-          className="flex items-start gap-3 rounded-xl border border-[#16A36A]/30 bg-[#16A36A]/10 p-4 text-sm text-[#101828]"
-        >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#16A36A]" />
-          <div>
-            <p className="font-semibold">
-              Validation Complete · Ref {serverFeedback.referenceId}
-            </p>
-            <p className="mt-0.5 text-xs text-[#667085]">
-              {serverFeedback.message}
-            </p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="contact-type"
+              className="block text-sm font-medium text-[#101828]"
+            >
+              Type of enquiry
+            </label>
+            <select
+              id="contact-type"
+              className="w-full rounded-none border border-[#E0E0E0] bg-white px-3.5 py-3 text-sm text-[#101828] transition-colors focus:border-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#101828]"
+              {...register("enquiryType")}
+            >
+              <option value="general">General Enquiry</option>
+              <option value="support">Support Enquiry</option>
+              <option value="investor">Investor Enquiry</option>
+              <option value="business">Business Partnership</option>
+              <option value="airport-mobility">
+                Airport &amp; Mobility Partnership
+              </option>
+            </select>
           </div>
-        </div>
-      )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#236BFE] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1B5BE0] disabled:opacity-60"
-      >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Validating...</span>
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" />
-            <span>Submit Enquiry</span>
-          </>
+          <FormInput
+            id="contact-org"
+            label="Organization (optional)"
+            placeholder="Company, airport, or fund"
+            error={errors.organization?.message}
+            className={olaInputClass}
+            {...register("organization")}
+          />
+        </div>
+
+        <FormTextarea
+          id="contact-message"
+          label="Message"
+          rows={4}
+          placeholder="Write your question, route suggestion, or partnership note..."
+          error={errors.message?.message}
+          className={olaInputClass}
+          {...register("message")}
+        />
+
+        {submitError && (
+          <div
+            role="alert"
+            className="border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {submitError}
+          </div>
         )}
-      </button>
+
+        {serverFeedback && (
+          <div
+            role="status"
+            className="flex items-start gap-3 border border-[#16A36A]/35 bg-white p-4 text-sm text-[#101828]"
+          >
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#16A36A]" />
+            <div>
+              <p className="font-semibold">
+                Note checked · Ref {serverFeedback.referenceId}
+              </p>
+              <p className="mt-0.5 text-xs text-[#667085]">
+                {serverFeedback.message}
+              </p>
+            </div>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-none bg-[#101828] px-6 text-sm font-semibold text-white transition-colors hover:bg-black disabled:opacity-60"
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              <span>Sending...</span>
+            </>
+          ) : (
+            <span>Send message</span>
+          )}
+        </button>
+
+        <div className="space-y-1.5 text-xs leading-relaxed text-[#667085]">
+          <p>
+            By sending this, you agree to Sathi reviewing your note under our{" "}
+            <Link
+              href="/privacy-policy"
+              className="text-[#101828] underline underline-offset-4 hover:text-[#236BFE]"
+            >
+              privacy policy
+            </Link>
+            .
+          </p>
+          {!siteConfig.supabase.isConfigured && (
+            <p>
+              Preview mode: validates inputs in your browser until live backend
+              or email routing is configured via environment variables.
+            </p>
+          )}
+        </div>
+      </div>
     </form>
   );
 }

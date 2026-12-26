@@ -1,19 +1,12 @@
 import Link from "next/link";
-import {
-  Route,
-  CalendarClock,
-  SlidersHorizontal,
-  CarFront,
-  Wallet,
-  KeyRound,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buildPageMetadata } from "@/config/brand";
-import { driverWorkflowSteps } from "@/data/platform";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { FeatureCard } from "@/components/features/FeatureCard";
+import { DriverRoadTabs, type DriverRoadTabItem } from "@/components/features/DriverRoadTabs";
+import { HostStepsRoad } from "@/components/features/HostStepsRoad";
 import { AppPreview } from "@/components/features/AppPreview";
+import { BikeDriverHowItWorksSection } from "@/components/features/BikeDriverHowItWorksSection";
 import { FinalCtaBanner } from "@/components/common/FinalCtaBanner";
 
 export const metadata = buildPageMetadata(
@@ -22,42 +15,42 @@ export const metadata = buildPageMetadata(
   "/drivers"
 );
 
-const driverCapabilities = [
+const driverCapabilities: DriverRoadTabItem[] = [
   {
-    icon: CarFront,
+    shortLabel: "Publish",
     title: "Publish a ride in seconds",
     description:
-      "Enter start, destination anywhere in India, mandatory departure time (even leaving in 5 minutes), and open seat count.",
+      "Pick any start and drop town in India, set when you leave—even five minutes from now—and list your open seats.",
   },
   {
-    icon: Route,
-    title: "Select your preferred road",
+    shortLabel: "Road",
+    title: "Pick your own road",
     description:
-      "Choose between expressways or town routes—passengers walk out to common safe stopping spots so you stay on your road.",
+      "Choose the expressway or town road you plan to take. Passengers meet along common highway stops so you never detour.",
   },
   {
-    icon: SlidersHorizontal,
-    title: "Instant or Approve-first control",
+    shortLabel: "Approve",
+    title: "Instant or approve-first",
     description:
-      "Pick Instant confirmation or Approve-first per ride. Unanswered requests and unpaid accepts expire automatically.",
+      "Let trusted riders book straight away, or check requests first. Unanswered requests and unpaid holds clear out on their own.",
   },
   {
-    icon: CalendarClock,
-    title: "Weekly commute schedules",
+    shortLabel: "Weekly",
+    title: "Save a weekly routine",
     description:
-      "Save your recurring office commute once and let the platform publish daily seats automatically.",
+      "Set your daily office commute once and your empty seats go up automatically on the days you drive.",
   },
   {
-    icon: Wallet,
-    title: "Offset eligible travel expenses",
+    shortLabel: "Costs",
+    title: "Share fuel costs on the way",
     description:
-      "Segment-based resale lets one seat serve multiple stretches of your drive, recovering fuel costs through planned Razorpay Route payouts.",
+      "Seat sharing across stretches helps recover fuel spend on drives you already make, with payouts planned via Razorpay Route.",
   },
   {
-    icon: KeyRound,
-    title: "Support for borrowed family cars",
+    shortLabel: "Family car",
+    title: "Drive a family car too",
     description:
-      "Non-owner drivers can host using the vehicle owner's 24-hour DigiLocker-linked permission, transparently shown to passengers.",
+      "Borrowing a parent's or spouse's car? They can approve your trip in 24-hour DigiLocker steps, shown clearly to passengers.",
   },
 ];
 
@@ -102,12 +95,8 @@ export default function DriversPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer variant="white">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {driverCapabilities.map((item) => (
-            <FeatureCard key={item.title} {...item} />
-          ))}
-        </div>
+      <SectionContainer variant="white" className="!py-8 sm:!py-10">
+        <DriverRoadTabs items={driverCapabilities} />
       </SectionContainer>
 
       <SectionContainer variant="light">
@@ -120,23 +109,10 @@ export default function DriversPage() {
           </h2>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {driverWorkflowSteps.map((step) => (
-            <div
-              key={step.step}
-              className="rounded-xl border border-[#E8ECF2] bg-white p-5"
-            >
-              <span className="font-mono text-xs font-semibold text-[#236BFE]">
-                STEP {String(step.step).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-base font-semibold text-[#101828]">
-                {step.title}
-              </h3>
-              <p className="mt-1 text-sm text-[#667085]">{step.description}</p>
-            </div>
-          ))}
-        </div>
+        <HostStepsRoad />
       </SectionContainer>
+
+      <BikeDriverHowItWorksSection />
 
       <SectionContainer variant="white">
         <FinalCtaBanner />

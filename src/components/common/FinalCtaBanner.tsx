@@ -40,7 +40,10 @@ export function FinalCtaBanner() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#0E1A30] p-6 lg:col-span-5">
+          <div
+            id="waitlist"
+            className="rounded-2xl border border-white/10 bg-[#0E1A30] p-6 lg:col-span-5"
+          >
             <p className="text-sm font-semibold text-white">
               Early Release Updates
             </p>

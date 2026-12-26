@@ -7,6 +7,8 @@ import { z } from "zod";
 import { CheckCircle2 } from "lucide-react";
 import { submitNewsletterInterest } from "@/services/platformService";
 
+import { cn } from "@/lib/utils";
+
 const newsletterSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
   website: z.string().max(0).optional(),
@@ -14,7 +16,15 @@ const newsletterSchema = z.object({
 
 type NewsletterValues = z.infer<typeof newsletterSchema>;
 
-export function NewsletterForm() {
+interface NewsletterFormProps {
+  buttonVariant?: "blue" | "yellow";
+  centered?: boolean;
+}
+
+export function NewsletterForm({
+  buttonVariant = "blue",
+  centered = false,
+}: NewsletterFormProps) {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [cooldownActive, setCooldownActive] = useState(false);
@@ -80,28 +90,36 @@ export function NewsletterForm() {
           type="email"
           aria-label="Email for launch updates"
           placeholder="you@domain.com"
-          className="h-11 flex-1 rounded-lg border border-white/15 bg-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:border-[#72C8FF] focus:outline-none"
+          className="h-11 min-h-11 w-full shrink-0 rounded-lg border border-white/15 bg-white/10 px-3.5 text-sm text-white placeholder:text-white/50 focus:border-[#72C8FF] focus:outline-none sm:flex-1 sm:shrink"
           {...register("email")}
         />
         <button
           type="submit"
           disabled={isSubmitting}
-          className="h-11 rounded-lg bg-[#236BFE] px-5 text-sm font-medium text-white transition-colors hover:bg-[#1B5BE0] disabled:opacity-60"
+          className={cn(
+            "h-11 shrink-0 rounded-lg px-5 text-sm font-semibold transition-colors disabled:opacity-60",
+            buttonVariant === "yellow"
+              ? "bg-[#F5B800] text-[#101828] hover:bg-[#E0A800]"
+              : "bg-[#236BFE] font-medium text-white hover:bg-[#1B5BE0]"
+          )}
         >
           Notify Me
         </button>
       </form>
       {(errors.email || errorMessage) && (
-        <p role="alert" className="text-xs text-red-300">
+        <p role="alert" className={cn("text-xs text-red-300", centered && "text-center")}>
           {errors.email?.message || errorMessage}
         </p>
       )}
       {statusMessage && (
         <p
           role="status"
-          className="inline-flex items-center gap-1.5 text-xs text-[#86EFAC]"
+          className={cn(
+            "inline-flex items-center gap-1.5 text-xs text-[#86EFAC]",
+            centered && "w-full justify-center text-center"
+          )}
         >
-          <CheckCircle2 className="h-3.5 w-3.5" />
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
           <span>{statusMessage}</span>
         </p>
       )}

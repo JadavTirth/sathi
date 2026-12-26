@@ -6,15 +6,15 @@ import {
   Wallet,
   MessageSquare,
   LocateFixed,
-  Star,
   ArrowRight,
 } from "lucide-react";
 import { buildPageMetadata } from "@/config/brand";
-import { passengerWorkflowSteps } from "@/data/platform";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { FeatureCard } from "@/components/features/FeatureCard";
 import { AppPreview } from "@/components/features/AppPreview";
+import { PassengerStepsRoad } from "@/components/features/PassengerStepsRoad";
+import { BikePassengerHowItWorksSection } from "@/components/features/BikePassengerHowItWorksSection";
 import { FinalCtaBanner } from "@/components/common/FinalCtaBanner";
 
 export const metadata = buildPageMetadata(
@@ -119,37 +119,19 @@ export default function PassengersPage() {
       </SectionContainer>
 
       <SectionContainer variant="light">
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-wider text-[#16A36A]">
-              Interactive Journey
-            </span>
-            <h2 className="mt-1 text-2xl font-semibold text-[#101828] sm:text-3xl">
-              Your 10-step passenger experience
-            </h2>
-          </div>
-          <Star className="hidden h-6 w-6 text-[#236BFE] sm:block" />
+        <div className="mb-8 max-w-2xl space-y-2">
+          <span className="font-mono text-xs uppercase tracking-wider text-[#16A36A]">
+            Interactive Journey
+          </span>
+          <h2 className="text-2xl font-semibold text-[#101828] sm:text-3xl">
+            Your 10-step passenger experience
+          </h2>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {passengerWorkflowSteps.map((step) => (
-            <div
-              key={step.step}
-              className="rounded-xl border border-[#E8ECF2] bg-white p-4"
-            >
-              <span className="font-mono text-xs font-semibold text-[#236BFE]">
-                {String(step.step).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-sm font-semibold text-[#101828]">
-                {step.title}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#667085]">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
+        <PassengerStepsRoad />
       </SectionContainer>
+
+      <BikePassengerHowItWorksSection />
 
       <SectionContainer variant="white">
         <FinalCtaBanner />

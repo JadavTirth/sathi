@@ -77,19 +77,14 @@ export const footerColumns: FooterColumn[] = [
       { label: "Smart Route Matching", href: "/route-matching" },
       { label: "Intercity & Airport", href: "/travel" },
       { label: "Cost Sharing", href: "/cost-sharing" },
-    ],
-  },
-  {
-    heading: "Participants",
-    links: [
       { label: "For Drivers", href: "/drivers" },
       { label: "For Passengers", href: "/passengers" },
-      { label: "Safety & Verification", href: "/safety" },
     ],
   },
   {
     heading: "Company",
     links: [
+      { label: "Safety & Verification", href: "/safety" },
       { label: "About Us", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Contact & Partnerships", href: "/contact" },
