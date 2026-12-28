@@ -51,7 +51,6 @@ const showcaseTileOverrides: Record<
   { label: string; Icon: typeof CarFront }
 > = {
   "/travel": { label: "Taxi", Icon: CarTaxiFront },
-  "/route-matching": { label: "Trips", Icon: Compass },
 };
 
 function MegaMenuShowcaseGrid({
@@ -64,7 +63,7 @@ function MegaMenuShowcaseGrid({
   onNavigate: () => void;
 }) {
   return (
-    <div className="grid grid-cols-3 gap-x-5 gap-y-6">
+    <div className="grid grid-cols-2 gap-x-5 gap-y-6">
       {items.map((child) => {
         const override = showcaseTileOverrides[child.href];
         const tileLabel = override ? override.label : child.label;
@@ -283,7 +282,7 @@ export function Navbar() {
 
                     <div className="min-w-[180px]">
                       <p className="mb-6 text-[16px] tracking-[-0.02em] text-[#101828]/50">
-                        Rides &amp; Trips
+                        {ridesGroup?.label ?? "Rides & Taxi"}
                       </p>
                       <ul className="space-y-4">
                         {showcaseItems.map((child) => (

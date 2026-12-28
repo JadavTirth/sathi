@@ -17,7 +17,7 @@ export const primaryNavItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "How It Works", href: "/how-it-works" },
   {
-    label: "Rides & Trips",
+    label: "Rides & Taxi",
     href: "/travel",
     children: [
       {
@@ -33,16 +33,10 @@ export const primaryNavItems: NavItem[] = [
         description: "Join overlapping rides & contribute toward fuel",
       },
       {
-        label: "City, Local & Airport Trips",
+        label: "Taxi",
         href: "/travel",
         icon: "compass",
-        description: "Intercity highways, airport corridors & short trips ≤50 km",
-      },
-      {
-        label: "Smart Route Matching",
-        href: "/route-matching",
-        icon: "route",
-        description: "Explore intermediate stops & per-segment seats",
+        description: "Group-matched Shared Taxi & private Personal Taxi",
       },
       {
         label: "Cost Sharing",

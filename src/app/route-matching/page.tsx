@@ -2,7 +2,6 @@ import { buildPageMetadata } from "@/config/brand";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { RouteMatchingShowcase } from "@/components/features/RouteMatchingShowcase";
-import { TripHowItWorksSection } from "@/components/features/TripHowItWorksSection";
 import { Database, Lock, MapPinned } from "lucide-react";
 
 export const metadata = buildPageMetadata(
@@ -55,8 +54,6 @@ export default function RouteMatchingPage() {
           <RouteMatchingShowcase />
         </div>
       </SectionContainer>
-
-      <TripHowItWorksSection />
 
       <SectionContainer variant="white">
         <div className="grid gap-6 md:grid-cols-3">

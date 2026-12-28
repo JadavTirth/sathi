@@ -65,7 +65,10 @@ const passengerBenefits = [
 export default function PassengersPage() {
   return (
     <>
-      <SectionContainer variant="light">
+      <SectionContainer
+        variant="light"
+        className="flex min-h-[calc(100svh-4rem)] flex-col justify-center !py-12 sm:!py-16"
+      >
         <Breadcrumbs items={[{ label: "For Passengers" }]} />
 
         <div className="grid items-center gap-12 lg:grid-cols-12">

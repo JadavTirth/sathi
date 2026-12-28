@@ -265,38 +265,21 @@ export function ServicesBentoSection() {
           />
         </div>
 
-        {/* Right asymmetric Bento stack */}
-        <div className="flex flex-col gap-5 sm:gap-6 lg:col-span-6">
-          {/* Card 2: Taxi */}
+        {/* Right Bento card: Taxi (Shared & Personal) */}
+        <div className="lg:col-span-6">
           <BentoServiceCard
             eyebrow="02 · TAXI"
-            title="Personal Taxi"
-            description="Your own private journey."
+            title="Shared & Personal Taxi"
+            description="Match with travellers heading your way or reserve an entire taxi privately."
             ctaLabel="Explore taxi"
             ctaHref="/travel"
             chips={[
+              { label: "Shared Taxi", href: "/travel" },
               { label: "Personal Taxi", href: "/travel" },
-              { label: "Shared Taxi", href: "/route-matching" },
             ]}
             variant="taxi"
             bgClassName="bg-[#F1F0FF]"
-            layout="horizontal"
-          />
-
-          {/* Card 3: Trips & Sharing */}
-          <BentoServiceCard
-            eyebrow="03 · DISCOVER"
-            title="Trips & Sharing"
-            description="Shared taxi and travel adventures."
-            ctaLabel="Explore trips"
-            ctaHref="/travel"
-            chips={[
-              { label: "Explore Trips", href: "/travel" },
-              { label: "Offer a Trip", href: "/drivers" },
-            ]}
-            variant="trips"
-            bgClassName="bg-[#E9F7F2]"
-            layout="horizontal"
+            layout="vertical"
           />
         </div>
       </GsapScrollBand>

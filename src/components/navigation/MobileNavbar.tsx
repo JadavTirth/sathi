@@ -21,7 +21,7 @@ export function MobileNavbar({
 }: MobileNavbarProps) {
   const pathname = usePathname();
   const [expandedGroup, setExpandedGroup] = useState<string | null>(
-    "Rides & Trips"
+    "Rides & Taxi"
   );
 
   useEffect(() => {
