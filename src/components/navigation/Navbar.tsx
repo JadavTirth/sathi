@@ -111,26 +111,56 @@ export function Navbar() {
   const [homeToggleOpen, setHomeToggleOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
+  const prevScrolledRef = useRef(false);
 
   const activeDropdownItem = primaryNavItems.find(
     (item) =>
       item.label === openDropdown && item.children && item.children.length > 0
   );
 
-  const isMegaMenuOpen = isHome
+  const showMinimalHomeHeader = isHome && !scrolledPastHero;
+
+  const isMegaMenuOpen = showMinimalHomeHeader
     ? homeToggleOpen
     : Boolean(activeDropdownItem);
 
   useEffect(() => {
-    if (!isHome) return;
-
     const handleScroll = () => {
-      setScrolledPastHero(window.scrollY > 460);
+      if (!isHome) {
+        if (prevScrolledRef.current) {
+          prevScrolledRef.current = false;
+          setScrolledPastHero(false);
+        }
+        return;
+      }
+
+      const heroEl = document.querySelector<HTMLElement>(
+        "[data-home-hero='true']"
+      );
+      const nextScrolled = heroEl
+        ? heroEl.getBoundingClientRect().bottom <= 136
+        : window.scrollY > 520;
+
+      if (nextScrolled !== prevScrolledRef.current) {
+        prevScrolledRef.current = nextScrolled;
+        setScrolledPastHero(nextScrolled);
+        if (nextScrolled) {
+          setHomeToggleOpen(false);
+        } else {
+          setOpenDropdown(null);
+        }
+      }
     };
 
     handleScroll();
+    if (!isHome) return;
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, [isHome]);
 
   useEffect(() => {
@@ -177,7 +207,7 @@ export function Navbar() {
         />
       )}
 
-      {isHome ? (
+      {showMinimalHomeHeader ? (
         <header
           ref={headerRef}
           className={cn(
@@ -186,16 +216,9 @@ export function Navbar() {
           )}
         >
           <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-14">
-            <div
-              className={cn(
-                "transition-all duration-200",
-                !homeToggleOpen &&
-                  scrolledPastHero &&
-                  "rounded-full border border-[#E8ECF2] bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-md"
-              )}
-            >
+            <div className="transition-all duration-200">
               <BrandLogo
-                tone={homeToggleOpen || scrolledPastHero ? "dark" : "light"}
+                tone={homeToggleOpen ? "dark" : "light"}
                 showWorkingTag={homeToggleOpen}
               />
             </div>
@@ -208,7 +231,7 @@ export function Navbar() {
               aria-expanded={homeToggleOpen}
               className={cn(
                 "hidden h-10 w-10 items-center justify-center rounded-full bg-white text-[#101828] shadow-[0_6px_18px_rgba(8,17,33,0.28)] transition-transform duration-150 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236BFE] lg:inline-flex",
-                (homeToggleOpen || scrolledPastHero) && "border border-[#E8ECF2]"
+                homeToggleOpen && "border border-[#E8ECF2]"
               )}
             >
               {homeToggleOpen ? (
@@ -224,10 +247,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
-              className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#101828] shadow-[0_6px_18px_rgba(8,17,33,0.28)] transition-transform duration-150 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236BFE] lg:hidden",
-                scrolledPastHero && "border border-[#E8ECF2]"
-              )}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#101828] shadow-[0_6px_18px_rgba(8,17,33,0.28)] transition-transform duration-150 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#236BFE] lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -351,7 +371,8 @@ export function Navbar() {
           ref={headerRef}
           onMouseLeave={() => setOpenDropdown(null)}
           className={cn(
-            "sticky top-0 z-40 transition-colors duration-200",
+            "z-40 transition-all duration-200",
+            isHome ? "fixed inset-x-0 top-0" : "sticky top-0",
             activeDropdownItem
               ? "bg-white border-b border-[#E8E9E9]"
               : "border-b border-[#E8ECF2]/80 glass-surface"

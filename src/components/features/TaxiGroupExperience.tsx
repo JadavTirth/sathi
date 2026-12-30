@@ -1,20 +1,7 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  Check,
-  Pause,
-  Play,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { cn } from "@/lib/utils";
-
-type GroupStage = 0 | 1 | 2;
 
 const fiveStepFlow = [
   {
@@ -357,40 +344,6 @@ function HeroConvergenceVisual() {
 }
 
 export function TaxiGroupExperience() {
-  const [groupStage, setGroupStage] = useState<GroupStage>(2);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [showNoMatchFallback, setShowNoMatchFallback] = useState(false);
-
-  useEffect(() => {
-    if (!isAnimating) return;
-
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      if (groupStage < 2) {
-        setGroupStage((prev) => (prev + 1) as GroupStage);
-      } else {
-        setIsAnimating(false);
-      }
-    }, 1500);
-
-    return () => window.clearTimeout(timer);
-  }, [isAnimating, groupStage]);
-
-  const handleTogglePlay = () => {
-    setShowNoMatchFallback(false);
-    if (groupStage === 2) {
-      setGroupStage(0);
-    }
-    setIsAnimating((prev) => !prev);
-  };
-
   return (
     <div className="bg-white text-[#101828]">
       {/* 01 · FULL-SCREEN HERO SECTION */}
@@ -492,39 +445,39 @@ export function TaxiGroupExperience() {
         </PageContainer>
 
         <div className="grid border-t border-[#E8ECF2] lg:grid-cols-2">
-          {/* Shared Taxi Half */}
-          <div className="flex flex-col justify-between border-b border-[#E8ECF2] bg-[#F8F9FB] px-6 py-12 sm:px-12 lg:border-b-0 lg:border-r lg:py-16">
+          {/* Shared Taxi Half (Highlighted Primary Mode) */}
+          <div className="flex flex-col justify-between bg-[#081121] px-6 py-12 text-white sm:px-12 lg:py-16">
             <div className="mx-auto w-full max-w-xl space-y-6">
-              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-[#236BFE]">
+              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-[#72C8FF]">
                 01 · Group Matched (Primary)
               </span>
 
               <div className="space-y-3">
-                <h3 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828]">
+                <h3 className="font-display text-3xl font-semibold tracking-[-0.025em] text-white">
                   Shared Taxi
                 </h3>
-                <p className="text-base leading-relaxed text-[#667085]">
+                <p className="text-base leading-relaxed text-[#D5D9EA]">
                   Get matched with travellers going to the same destination.
                   Share the taxi and fare.
                 </p>
               </div>
 
-              <ul className="divide-y divide-[#E8ECF2] border-t border-[#E8ECF2] text-sm">
+              <ul className="divide-y divide-white/10 border-t border-white/10 text-sm">
                 <li className="flex items-center justify-between py-3.5">
-                  <span className="text-[#667085]">Matching</span>
-                  <span className="font-medium text-[#101828]">
+                  <span className="text-[#98A2B3]">Matching</span>
+                  <span className="font-medium text-white">
                     Same or compatible route & time
                   </span>
                 </li>
                 <li className="flex items-center justify-between py-3.5">
-                  <span className="text-[#667085]">Capacity check</span>
-                  <span className="font-medium text-[#101828]">
+                  <span className="text-[#98A2B3]">Capacity check</span>
+                  <span className="font-medium text-white">
                     Total passengers + bag volume checked
                   </span>
                 </li>
                 <li className="flex items-center justify-between py-3.5">
-                  <span className="text-[#667085]">Fare</span>
-                  <span className="font-medium text-[#16A36A]">
+                  <span className="text-[#98A2B3]">Fare</span>
+                  <span className="font-medium text-[#34D399]">
                     Divided across the matched group
                   </span>
                 </li>
@@ -533,7 +486,7 @@ export function TaxiGroupExperience() {
               <div className="pt-2">
                 <a
                   href="#group-matching"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#236BFE] hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#72C8FF] hover:underline"
                 >
                   <span>See how group matching works</span>
                   <ArrowRight className="h-4 w-4" />
@@ -542,39 +495,39 @@ export function TaxiGroupExperience() {
             </div>
           </div>
 
-          {/* Personal Taxi Half */}
-          <div className="flex flex-col justify-between bg-[#081121] px-6 py-12 text-white sm:px-12 lg:py-16">
+          {/* Personal Taxi Half (Secondary Private Alternative) */}
+          <div className="flex flex-col justify-between border-t border-[#E8ECF2] bg-[#F8F9FB] px-6 py-12 text-[#101828] sm:px-12 lg:border-t-0 lg:border-l lg:py-16">
             <div className="mx-auto w-full max-w-xl space-y-6">
-              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-[#72C8FF]">
+              <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-[#667085]">
                 02 · Private Alternative
               </span>
 
               <div className="space-y-3">
-                <h3 className="font-display text-3xl font-semibold tracking-[-0.025em] text-white">
+                <h3 className="font-display text-3xl font-semibold tracking-[-0.025em] text-[#101828]">
                   Personal Taxi
                 </h3>
-                <p className="text-base leading-relaxed text-[#D5D9EA]">
+                <p className="text-base leading-relaxed text-[#667085]">
                   Your own taxi. Travel privately with your chosen passengers.
                   Reserve the entire vehicle directly.
                 </p>
               </div>
 
-              <ul className="divide-y divide-white/10 border-t border-white/10 text-sm">
+              <ul className="divide-y divide-[#E8ECF2] border-t border-[#E8ECF2] text-sm">
                 <li className="flex items-center justify-between py-3.5">
-                  <span className="text-[#98A2B3]">Direct mode</span>
-                  <span className="font-medium text-white">
+                  <span className="text-[#667085]">Direct mode</span>
+                  <span className="font-medium text-[#101828]">
                     No group matching required
                   </span>
                 </li>
                 <li className="flex items-center justify-between py-3.5">
-                  <span className="text-[#98A2B3]">Schedule</span>
-                  <span className="font-medium text-white">
+                  <span className="text-[#667085]">Schedule</span>
+                  <span className="font-medium text-[#101828]">
                     Your exact route & pickup time
                   </span>
                 </li>
                 <li className="flex items-center justify-between py-3.5">
-                  <span className="text-[#98A2B3]">Vehicle</span>
-                  <span className="font-medium text-[#72C8FF]">
+                  <span className="text-[#667085]">Vehicle</span>
+                  <span className="font-medium text-[#101828]">
                     Entire cab reserved privately
                   </span>
                 </li>
@@ -583,7 +536,7 @@ export function TaxiGroupExperience() {
               <div className="pt-2">
                 <a
                   href="#mode-comparison"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#72C8FF] hover:underline"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#236BFE] hover:underline"
                 >
                   <span>Compare Shared vs Personal</span>
                   <ArrowRight className="h-4 w-4" />
@@ -594,272 +547,112 @@ export function TaxiGroupExperience() {
         </div>
       </section>
 
-      {/* 03 · SIGNATURE SECTION — GROUP MATCHING EXPLANATION */}
+      {/* 03 · SIGNATURE SECTION — GROUP MATCHING EXPLANATION (NO CARDS, SHORT EDITORIAL FLOW) */}
       <section
         id="group-matching"
-        className="border-b border-[#E8ECF2] bg-[#F8F9FB] py-16 sm:py-24"
+        className="bg-[#0A2622] py-12 text-white sm:py-14"
       >
         <PageContainer>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-2.5">
-              <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#236BFE]">
-                Signature Concept · Group Matching System
+          <div className="max-w-2xl space-y-2.5">
+            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#6EE7B7]">
+              Group Matching System
+            </span>
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+              How Sathi brings travellers together
+            </h2>
+            <p className="text-base leading-relaxed text-[#D1FAE5]/85">
+              Instead of three separate cabs, people heading the same way join
+              one taxi—only after seats and luggage space are verified.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 border-t border-white/15 pt-8 lg:grid-cols-12 lg:gap-12">
+            {/* Step 1: Same Road Requests */}
+            <div className="space-y-4 lg:col-span-5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-mono font-semibold uppercase tracking-widest text-[#6EE7B7]">
+                  01 · Same Road
+                </span>
+                <span className="font-mono text-white/75">
+                  Ahmedabad → Bhavnagar
+                </span>
+              </div>
+
+              <ul className="divide-y divide-white/15 border-t border-white/15">
+                {[
+                  { name: "Traveller A", info: "2 people · 2 bags" },
+                  { name: "Traveller B", info: "1 person · 1 bag" },
+                  { name: "Traveller C", info: "1 person · 1 bag" },
+                ].map((traveller) => (
+                  <li
+                    key={traveller.name}
+                    className="flex items-center justify-between py-3.5 text-sm"
+                  >
+                    <span className="font-display font-semibold text-white">
+                      {traveller.name}
+                    </span>
+                    <span className="text-[#D1FAE5]/80">{traveller.info}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Step 2: Capacity Verified */}
+            <div className="space-y-4 border-t border-white/15 pt-8 lg:col-span-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <span className="block font-mono text-xs font-semibold uppercase tracking-widest text-[#F5B800]">
+                02 · Fit Check
               </span>
-              <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#101828] sm:text-4xl">
-                How Sathi brings travellers together
-              </h2>
-              <p className="text-base text-[#667085]">
-                People travelling the same route become one group and share one
-                suitable taxi—after verifying passenger count and luggage space.
+
+              <dl className="divide-y divide-white/15 border-t border-white/15 text-sm">
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-[#D1FAE5]/75">Seats needed</dt>
+                  <dd className="font-mono font-semibold text-white">
+                    2 + 1 + 1 = 4
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-[#D1FAE5]/75">Luggage</dt>
+                  <dd className="font-mono font-semibold text-[#6EE7B7]">
+                    4 bags fit
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between py-3.5">
+                  <dt className="text-[#D1FAE5]/75">If no fit</dt>
+                  <dd className="font-medium text-white/90">
+                    New time or Personal Taxi
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Step 3: Short Outcome */}
+            <div className="space-y-4 border-t border-white/15 pt-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              <span className="block font-mono text-xs font-semibold uppercase tracking-widest text-[#6EE7B7]">
+                03 · Outcome
+              </span>
+
+              <h3 className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] text-white">
+                One shared taxi.
+                <br />
+                <span className="text-[#F5B800]">4 travellers, 1 fare split.</span>
+              </h3>
+
+              <p className="text-sm leading-relaxed text-[#D1FAE5]/85">
+                All 4 seats and 4 bags travel in one suitable vehicle—each
+                party pays their share instead of hiring three cabs.
               </p>
             </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleTogglePlay}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#101828] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-black"
-              >
-                {isAnimating ? (
-                  <Pause className="h-3.5 w-3.5" />
-                ) : (
-                  <Play className="h-3.5 w-3.5" />
-                )}
-                <span>{isAnimating ? "Pause Flow" : "Animate Concept"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsAnimating(false);
-                  setShowNoMatchFallback((prev) => !prev);
-                  setGroupStage(2);
-                }}
-                className={cn(
-                  "rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors",
-                  showNoMatchFallback
-                    ? "border-[#F5B800] bg-[#F5B800] text-[#101828]"
-                    : "border-[#E8ECF2] bg-white text-[#101828] hover:border-[#101828]"
-                )}
-              >
-                {showNoMatchFallback
-                  ? "Showing Fallback Rule"
-                  : "See Fallback Rule"}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setIsAnimating(false);
-                  setShowNoMatchFallback(false);
-                  setGroupStage(0);
-                }}
-                aria-label="Reset group matching illustration"
-                className="inline-flex items-center justify-center rounded-lg border border-[#E8ECF2] bg-white p-2 text-[#101828] hover:bg-[#EFEFEF]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-              </button>
-            </div>
           </div>
 
-          {/* Stage switcher strip */}
-          <div className="mt-8 grid grid-cols-3 border-y border-[#E8ECF2] bg-white">
-            {[
-              { id: 0 as GroupStage, label: "1. Individual Requests" },
-              { id: 1 as GroupStage, label: "2. Sathi Matching Check" },
-              { id: 2 as GroupStage, label: "3. One Shared Taxi" },
-            ].map((tab) => {
-              const active = groupStage === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setIsAnimating(false);
-                    setGroupStage(tab.id);
-                  }}
-                  className={cn(
-                    "border-b-2 px-3 py-3 text-left font-mono text-xs font-semibold transition-colors sm:px-5 sm:text-sm",
-                    active
-                      ? "border-[#236BFE] bg-[#EAF2FF]/45 text-[#101828]"
-                      : "border-transparent text-[#667085] hover:text-[#101828]"
-                  )}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Architectural Convergence Pipeline */}
-          <div className="mt-8 grid items-stretch gap-8 lg:grid-cols-12 lg:gap-0">
-            <div className="divide-y divide-[#E8ECF2] border-y border-[#E8ECF2] bg-white lg:col-span-5">
-              {[
-                {
-                  name: "Traveller A",
-                  count: "2 people · 2 bags",
-                  route: "Ahmedabad → Bhavnagar",
-                  dot: "bg-[#236BFE]",
-                },
-                {
-                  name: "Traveller B",
-                  count: "1 person · 1 bag",
-                  route: "Ahmedabad → Bhavnagar",
-                  dot: "bg-[#101828]",
-                },
-                {
-                  name: "Traveller C",
-                  count: "1 person · 1 bag",
-                  route: "Ahmedabad → Bhavnagar",
-                  dot: "bg-[#16A36A]",
-                },
-              ].map((t) => (
-                <div
-                  key={t.name}
-                  className="flex items-center justify-between gap-4 px-5 py-5"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span
-                      className={cn("h-3 w-3 shrink-0 rounded-full", t.dot)}
-                    />
-                    <div>
-                      <p className="font-display text-base font-semibold text-[#101828]">
-                        {t.name}
-                      </p>
-                      <p className="text-sm text-[#667085]">{t.count}</p>
-                    </div>
-                  </div>
-                  <span className="font-mono text-xs font-medium text-[#101828]">
-                    {t.route}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div
-              className={cn(
-                "flex flex-col justify-between border-y border-[#E8ECF2] px-6 py-6 transition-colors duration-300 lg:col-span-3 lg:border-x",
-                groupStage >= 1
-                  ? "bg-[#081121] text-white"
-                  : "bg-white text-[#101828]"
-              )}
-            >
-              <div className="space-y-1.5">
-                <span
-                  className={cn(
-                    "font-mono text-[11px] font-semibold uppercase tracking-widest",
-                    groupStage >= 1 ? "text-[#72C8FF]" : "text-[#236BFE]"
-                  )}
-                >
-                  Sathi Matching
-                </span>
-                <p className="text-sm leading-relaxed opacity-85">
-                  Checks route, time, total seats and luggage space before
-                  assigning a vehicle.
-                </p>
-              </div>
-
-              <div className="mt-6 space-y-2.5 text-xs">
-                {[
-                  { label: "Route alignment", val: "Ahmedabad → Bhavnagar" },
-                  {
-                    label: "Total seats counted",
-                    val: showNoMatchFallback
-                      ? "Mismatch (exceeds)"
-                      : "2 + 1 + 1 = 4 seats",
-                  },
-                  {
-                    label: "Total bags checked",
-                    val: showNoMatchFallback
-                      ? "No cab fit"
-                      : "4 medium bags fit",
-                  },
-                ].map((row) => (
-                  <div
-                    key={row.label}
-                    className={cn(
-                      "flex items-center justify-between border-t pt-2.5",
-                      groupStage >= 1 ? "border-white/10" : "border-[#E8ECF2]"
-                    )}
-                  >
-                    <span className="opacity-70">{row.label}</span>
-                    <span
-                      className={cn(
-                        "font-mono font-semibold",
-                        groupStage >= 1 &&
-                          !showNoMatchFallback &&
-                          "text-[#16A36A]",
-                        groupStage >= 1 &&
-                          showNoMatchFallback &&
-                          "text-[#F5B800]"
-                      )}
-                    >
-                      {row.val}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className={cn(
-                "flex flex-col justify-between border-y border-[#E8ECF2] px-6 py-6 transition-colors duration-300 lg:col-span-4",
-                groupStage === 2 && !showNoMatchFallback
-                  ? "bg-[#E9F7F2]"
-                  : groupStage === 2 && showNoMatchFallback
-                    ? "bg-[#FFF8E1]"
-                    : "bg-white"
-              )}
-            >
-              {showNoMatchFallback ? (
-                <div className="space-y-4">
-                  <span className="inline-block rounded-full bg-[#F5B800] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#101828]">
-                    Fallback Rule Explained
-                  </span>
-                  <h3 className="font-display text-2xl font-semibold text-[#101828]">
-                    If matching does not align
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#333333]">
-                    When departure times do not align or combined luggage
-                    exceeds boot space, Sathi does not confirm an unsuitable
-                    group. The app suggests a nearby departure time or offers a
-                    Personal Taxi instead.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#16A36A]">
-                    {groupStage === 2
-                      ? "Example Outcome · One Group"
-                      : "Target Outcome"}
-                  </span>
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#101828] sm:text-3xl">
-                    One shared taxi
-                    <br />4 Travellers
-                  </h3>
-                  <p className="text-sm font-medium text-[#101828]">
-                    One suitable vehicle · Shared journey · Shared fare
-                  </p>
-                  <div className="border-t border-[#101828]/10 pt-3 text-xs text-[#667085]">
-                    All 4 seats utilised · 4 bags verified for boot capacity ·
-                    Each party contributes their share instead of hiring 3
-                    separate cabs.
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <p className="mt-5 text-xs leading-relaxed text-[#667085]">
-            This is an illustrative example, not a guaranteed match. Sathi
-            assigns a taxi only after checking the actual vehicle&apos;s
-            passenger and luggage capacity.
+          <p className="mt-7 border-t border-white/15 pt-4 text-xs leading-relaxed text-[#D1FAE5]/65">
+            Illustrative example—Sathi assigns a taxi only after verifying
+            available seats and luggage space.
           </p>
         </PageContainer>
       </section>
 
       {/* 04 · 5-STEP PROCESS & EXAMPLE APP TRAVEL DETAILS (EXPLANATION ONLY) */}
-      <section className="border-b border-[#E8ECF2] py-16 sm:py-24">
+      <section className="border-b border-[#E8ECF2] py-10 sm:py-12">
         <PageContainer>
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="space-y-8 lg:col-span-5">
@@ -947,8 +740,8 @@ export function TaxiGroupExperience() {
       </section>
 
       {/* 05 · COMPARISON LEDGER + 6 MATCHING RULES + CORRIDORS */}
-      <section id="mode-comparison" className="py-16 sm:py-24">
-        <PageContainer className="space-y-20">
+      <section id="mode-comparison" className="py-12 sm:py-14">
+        <PageContainer className="space-y-14">
           <div>
             <div className="max-w-2xl space-y-2">
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-[#236BFE]">
